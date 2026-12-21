@@ -93,6 +93,7 @@
 .pet-spa .service-card::before {content:none}
 .pet-spa .service-card h3 {font-size:clamp(1.27rem,2.25vw,1.8rem);font-weight:550}
 .pet-spa .service-card p {font-size:.93rem;color:var(--muted);max-width:33ch}
+.pet-spa .service-card:not(:has(.service-book)) {grid-template-rows:auto auto 1fr;min-height:0}
 .service-illustration {
   width:58px;height:58px;display:grid;place-items:center;overflow:hidden;
   background:var(--pink);border-radius:47% 53% 58% 42% / 52% 42% 58% 48%;color:var(--wine);position:relative;

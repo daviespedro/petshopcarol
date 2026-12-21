@@ -57,6 +57,8 @@ Gere os arquivos com `npm run setup -- private-preview`. Além do pacote normal,
 
 ## Publicar na Vercel
 
+Na versão institucional, `publicBooking: false` em `js/config.js` mantém a agenda de clientes desativada. A prévia privada do Apps Script continua disponível para a conta da proprietária. Para liberar os agendamentos públicos, configure o WhatsApp comercial, valide a conexão de produção e então mude `publicBooking` para `true`.
+
 1. Após autorização de publicação, importe **este projeto independente** na Vercel. Use Node 22 ou 24, build `npm run build` e pasta pública `dist`. A função fica em `api/agenda.js`.
 2. Configure **GAS_URL**, **GATEWAY_SECRET**, **ADMIN_USER** e **ADMIN_PASSWORD_HASH** nas variáveis de ambiente do projeto. Use o mesmo **GATEWAY_SECRET** do Apps Script. Configure homologação e produção com planilhas, implantações e credenciais distintas.
 3. Publique com HTTPS e confira o site, o painel em `/admin.html` e a planilha com o roteiro abaixo. A função exige a mesma origem do site. Se alterar variáveis de ambiente, faça nova implantação.

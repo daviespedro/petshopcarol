@@ -9,6 +9,7 @@ const testMode = preview || homologation;
 const monthFormat = new Intl.DateTimeFormat('pt-BR',{month:'long', year:'numeric',timeZone:'UTC'});
 const dayNames = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const businessPhone = /^(55)\d{10,11}$/.test(config.whatsapp) ? config.whatsapp : '';
+const bookingsEnabled = testMode || (config.publicBooking && Boolean(businessPhone));
 let today = localClock().slice(0,10), year = agendaYear(today);
 let month = today.startsWith(year) ? today.slice(0,7) : year+'-01';
 let day = month === today.slice(0,7) ? today : dateKey(month,1);
@@ -301,7 +302,8 @@ function configureSite() {
       selection.hidden=false;
       $('#agenda-title').focus({preventScroll:true});
     });
-    item.append(illustration,title,detail,action);
+    item.append(illustration,title,detail);
+    if (bookingsEnabled) item.append(action);
     $('#service-list').append(item);
     form.elements.service.add(new Option(service));
   }
@@ -332,11 +334,25 @@ function configureSite() {
   replaceIllustration($('#hero-photo'),$('#hero-caption'),config.photos.hero,config.photos.heroAlt);
   replaceIllustration($('#care-photo'),$('#care-caption'),config.photos.care,config.photos.careAlt);
   $('#year').textContent=today.slice(0,4);
+  $('.booking-grid').hidden=!bookingsEnabled;
+  $('#agenda-reassurance').hidden=!bookingsEnabled;
+  $('#agenda-coming-soon').hidden=bookingsEnabled;
+  if (!bookingsEnabled) {
+    $('#agenda-title').textContent='Agendamentos';
+    const heroAction=$('.hero-book');
+    heroAction.href='#servicos';
+    heroAction.replaceChildren('Conhecer os serviços',petIcon('arrow'));
+    const navAction=$('.nav-book');
+    navAction.replaceChildren(petIcon('calendar'),' Agenda');
+    const hoursAction=$('#funcionamento a[href="#agenda"]');
+    hoursAction.replaceChildren('Sobre os agendamentos',petIcon('arrow'));
+    $('.footer a[href="/admin.html"]').hidden=true;
+  }
   const banner=$('#preview-banner');
   banner.hidden=!testMode;
   if (homologation) {
     banner.textContent='Teste conectado ao Google Sheets · Preencha com dados fictícios.';
-    $('#agenda .section-heading > p').textContent='A solicitação de teste fica pendente na planilha.';
+    $('#agenda-reassurance').textContent='A solicitação de teste fica pendente na planilha.';
     $('.privacy-note').textContent='Use dados fictícios. A solicitação será gravada na planilha de teste e o WhatsApp não será aberto.';
     $('.footer a[href="/admin.html"]').hidden=true;
   }
@@ -368,18 +384,20 @@ function activeSection() {
 }
 window.addEventListener('scroll',activeSection,{passive:true});
 activeSection();
-renderCalendar();
-refresh();
-setInterval(()=>{if(!document.hidden&&!loading)refresh();},config.refreshMs);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSync>10000)refresh();});
-window.addEventListener('online',refresh);
-window.addEventListener('offline',()=>{
-  ++refreshVersion;
-  verified=false;
-  loading=false;
-  days={};
-  status.textContent='Você está sem conexão. Reconecte para consultar os horários.';
-  status.classList.add('error');
+if (bookingsEnabled) {
   renderCalendar();
-  renderSlots();
-});
+  refresh();
+  setInterval(()=>{if(!document.hidden&&!loading)refresh();},config.refreshMs);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastSync>10000)refresh();});
+  window.addEventListener('online',refresh);
+  window.addEventListener('offline',()=>{
+    ++refreshVersion;
+    verified=false;
+    loading=false;
+    days={};
+    status.textContent='Você está sem conexão. Reconecte para consultar os horários.';
+    status.classList.add('error');
+    renderCalendar();
+    renderSlots();
+  });
+}

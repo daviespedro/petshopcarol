@@ -3,7 +3,7 @@ export const config = {
   name: '', slogan: '', whatsapp: '', instagram: '', address: '',
   mapsEmbed: '', mapsDirections: '', opens: '', closes: '',
   photos: {hero: '', heroAlt: '', care: '', careAlt: '', services: {}}, siteUrl: '',
-  apiUrl: '/api/agenda', refreshMs: 30000
+  publicBooking: false, apiUrl: '/api/agenda', refreshMs: 30000
 };
 
 // Ativado apenas pelo servidor de prévia local.
