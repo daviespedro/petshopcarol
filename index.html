@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFF9F5">
+  <meta name="description" content="Banho, tosa e cuidados para cães e gatos. Consulte a agenda e solicite um horário.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Banho, tosa e cuidados para pets">
+  <meta property="og:description" content="Consulte a agenda e solicite um horário para seu pet.">
+  <title>Banho, tosa e cuidados para pets</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/spa.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="pet-spa">
+  <a class="skip" href="#inicio">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#inicio" data-brand>Banho &amp; Tosa</a>
+      <button class="menu-toggle secondary" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">Menu <span aria-hidden="true">☰</span></button>
+      <nav id="site-nav" aria-label="Navegação principal">
+        <a data-nav href="#inicio" aria-current="location">Início</a>
+        <a data-nav href="#servicos">Serviços</a>
+        <a data-nav href="#agenda">Agenda</a>
+        <a data-nav data-location href="#localizacao" hidden>Localização</a>
+        <a data-nav id="nav-contact" href="#contato" hidden>Contato</a>
+      </nav>
+      <a class="button nav-book" href="#agenda"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#calendar"/></svg> Agendar</a>
+    </div>
+  </header>
+  <main>
+    <p id="preview-banner" class="preview-banner" hidden>Demonstração local · Use dados fictícios para testar a agenda.</p>
+    <section id="inicio" class="hero-shell" aria-labelledby="hero-title">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <p class="hero-kicker">Banho, tosa e bem-estar animal</p>
+          <h1 id="hero-title">Seu pet merece esse carinho.</h1>
+          <p id="hero-text">Banho, tosa e cuidados especiais para deixar seu melhor amigo feliz, cheiroso e bem cuidado.</p>
+          <div class="actions">
+            <a href="#agenda" class="button hero-book">Agendar um cuidado <svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#arrow"/></svg></a>
+            <a class="secondary" data-whatsapp hidden target="_blank" rel="noopener noreferrer"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#message"/></svg> WhatsApp</a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <div class="pet-shape" aria-hidden="true"></div>
+          <div class="pet-orbit" aria-hidden="true"></div>
+          <div class="hero-paws" aria-hidden="true"><svg class="pet-icon paw-upper" aria-hidden="true"><use href="assets/pet-spa/icons.svg#paw"/></svg><svg class="pet-icon paw-lower" aria-hidden="true"><use href="assets/pet-spa/icons.svg#paw"/></svg></div>
+          <svg class="pet-icon hero-sparkle" aria-hidden="true"><use href="assets/pet-spa/icons.svg#sparkle"/></svg>
+          <span class="hero-bubble bubble-one" aria-hidden="true"></span><span class="hero-bubble bubble-two" aria-hidden="true"></span>
+          <img id="hero-photo" src="assets/pet-spa/hero-pets.webp" alt="Cachorro de pelagem caramelo e gato rajado lado a lado" width="1120" height="840" fetchpriority="high">
+          <figcaption id="hero-caption">Imagem ilustrativa</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="servicos" class="services">
+      <div class="wrap">
+        <div class="section-heading"><h2>Cuidados para seu pet</h2><p>Encontre o banho ou a tosa que combina com a rotina dele.</p></div>
+        <div id="service-list" class="service-grid"></div>
+      </div>
+    </section>
+    <section id="agenda" class="agenda-section" aria-labelledby="agenda-title">
+      <div class="agenda-inner wrap">
+        <div class="section-heading"><div><p class="agenda-kicker">Agendamento online</p><h2 id="agenda-title" tabindex="-1">Um horário para o seu pet</h2></div>
+          <p>A reserva é feita após a confirmação pelo WhatsApp.</p></div>
+        <p id="service-selection" class="service-selection" hidden></p>
+        <div class="booking-grid">
+          <div class="calendar-panel">
+            <div class="calendar-heading">
+              <div><p class="agenda-step"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#calendar"/></svg> Escolha a data</p><h3 id="month-title"></h3></div>
+              <div class="month-controls">
+                <button id="prev" class="icon-button" type="button" aria-label="Mês anterior">‹</button>
+                <button id="next" class="icon-button" type="button" aria-label="Próximo mês">›</button>
+              </div>
+            </div>
+            <label class="month-picker">Mês <select id="month-select"></select></label>
+            <div class="weekdays" aria-hidden="true"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div>
+            <div id="calendar" class="calendar" role="group" aria-label="Dias do mês"></div>
+            <div class="calendar-legend"><span><i class="dot available"></i>Disponível</span><span><i class="dot selected"></i>Selecionado</span><span><i class="dot blocked"></i>Bloqueado</span><span><i class="dot busy"></i>Indisponível</span></div>
+          </div>
+          <div class="times-panel">
+            <div class="times-heading">
+              <div><p class="agenda-step"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#clock"/></svg> Escolha o horário</p><h3 id="selected-date">Horários</h3></div>
+              <button id="refresh" class="icon-button" type="button" aria-label="Atualizar disponibilidade" title="Atualizar disponibilidade">↻</button>
+            </div>
+            <p id="sync-status" class="sync-status" role="status"></p>
+            <div id="slots" class="slots" role="group" aria-label="Horários"></div>
+            <div class="time-legend" id="time-legend" hidden><span><i class="dot available"></i>Disponível</span><span><i class="dot busy"></i>Ocupado ou passado</span></div>
+            <p class="booking-note">Horário de Brasília · São Paulo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="funcionamento" class="hours-section" aria-labelledby="hours-title" hidden>
+      <div class="hours-inner wrap">
+        <figure class="care-portrait">
+          <img id="care-photo" src="assets/pet-spa/bath-care.webp" width="960" height="640" alt="Cachorro claro envolvido em uma toalha rosa após o banho" loading="lazy">
+          <figcaption id="care-caption">Imagem ilustrativa</figcaption>
+        </figure>
+        <div class="hours-copy">
+          <div class="animal-figures" aria-hidden="true"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#dog"/></svg><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#cat"/></svg></div>
+          <h2 id="hours-title">Horários de atendimento</h2>
+          <p id="operating-days"></p><p id="operating-times" hidden></p>
+          <a class="secondary" href="#agenda">Consultar disponibilidade <svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="localizacao" class="wrap info" data-location hidden>
+      <h2>Onde estamos</h2><address id="address"></address>
+      <a id="directions" class="secondary" target="_blank" rel="noopener noreferrer" hidden>Abrir rotas ↗</a>
+      <iframe id="map" title="Mapa do estabelecimento" loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
+    </section>
+    <section id="contato" class="wrap info" hidden>
+      <h2>Fale com a gente</h2><div class="actions">
+        <a class="button" data-whatsapp hidden target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="secondary" data-instagram hidden target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-main">
+      <div><strong data-brand>Banho &amp; Tosa</strong><p>© <span id="year"></span></p></div>
+      <div class="footer-links">
+        <a href="#servicos">Serviços</a><a href="#agenda">Agenda</a>
+        <a data-whatsapp target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
+        <a data-instagram target="_blank" rel="noopener noreferrer" hidden>Instagram</a>
+        <button class="text-button" id="privacy-open">Privacidade</button><a href="/admin.html">Área da proprietária</a>
+      </div>
+    </div>
+  </footer>
+  <a class="button floating-contact" data-whatsapp hidden target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+  <dialog id="booking-dialog" aria-labelledby="form-title">
+    <form id="booking-form">
+      <div class="dialog-top"><h2 id="form-title">Solicitar agendamento</h2><button type="button" class="icon-button close-dialog" aria-label="Fechar">×</button></div>
+      <div class="booking-date"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#calendar"/></svg><p id="booking-summary" class="booking-summary"></p></div>
+      <div class="form-grid">
+        <label><span class="field-caption"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#person"/></svg>Nome do responsável</span><input name="name" autocomplete="name" required maxlength="80"></label>
+        <label><span class="field-caption"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#paw"/></svg>Nome do pet</span><input name="pet" required maxlength="80"></label>
+        <label><span class="field-caption"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#dog"/></svg>Tipo de animal</span><select name="species" required><option value="">Selecione</option><option>Cachorro</option><option>Gato</option></select></label>
+        <label><span class="field-caption"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#cat"/></svg>Raça</span><input name="breed" required maxlength="80" placeholder="Para mestiços, informe SRD"></label>
+        <label><span class="field-caption"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#scale"/></svg>Peso (kg)</span><input name="weight" inputmode="decimal" required maxlength="12" placeholder="Ex.: 4,5"></label>
+        <label><span class="field-caption"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#bath"/></svg>Serviço</span><select name="service" required><option value="">Selecione</option></select></label>
+        <label><span class="field-caption"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#message"/></svg>WhatsApp</span><input name="phone" type="tel" autocomplete="tel" required maxlength="22"></label>
+      </div>
+      <p id="form-status" role="status"></p>
+      <button class="button submit-button" type="submit">Registrar solicitação</button>
+      <a id="whatsapp-ready" class="button" hidden target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>
+      <pre id="preview-message" tabindex="-1" hidden></pre>
+      <p class="privacy-note">Os dados do formulário são armazenados em uma planilha privada para atender sua solicitação.</p>
+    </form>
+  </dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <div class="dialog-top"><h2 id="privacy-title">Privacidade</h2><button type="button" class="icon-button close-dialog" aria-label="Fechar">×</button></div>
+    <p>Os dados de contato, do pet e do horário ficam na agenda privada do estabelecimento no Google Sheets. A equipe autorizada usa esses dados para analisar, confirmar e organizar atendimentos e consultar o histórico.</p>
+    <p>Ao abrir o WhatsApp, confira a mensagem e envie quando estiver pronto. O WhatsApp trata a conversa conforme os termos do serviço.</p>
+    <p>Para consultar, corrigir ou solicitar a exclusão de seus dados, use o contato do estabelecimento.</p>
+  </dialog>
+</body>
+</html>

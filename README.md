@@ -40,7 +40,7 @@ Coloque a foto autorizada em [assets](assets/README.md) e preencha `photos.hero`
 
 ## Criar a nova planilha e a API
 
-1. Na conta Google que será dona da agenda, crie **uma planilha nova** ou importe o modelo **Agenda 2027.xlsx** como uma nova planilha do Google Sheets. Mantenha o acesso geral em **Restrito**. Se compartilhar, use contas individuais de confiança. Editores de uma planilha com script vinculado também têm acesso ao projeto.
+1. Na conta Google que será dona da agenda, crie **uma planilha nova** ou importe o [modelo Agenda 2027.xlsx](outputs/agenda-2027/Agenda%202027.xlsx) como uma nova planilha do Google Sheets. Mantenha o acesso geral em **Restrito**. Se compartilhar, use contas individuais de confiança. Editores de uma planilha com script vinculado também têm acesso ao projeto.
 2. Na raiz do projeto rode `npm run setup`. Na planilha, abra **Extensões → Apps Script**. Cole `.setup/Code.gs` em `Code.gs`, crie um arquivo HTML **Admin** e cole `.setup/Admin.html`. Exiba o manifesto nas configurações do projeto e substitua seu conteúdo por `.setup/appsscript.json`.
 3. Execute **configurarAgenda** no editor com a conta proprietária e autorize. Confirme as abas **Agenda**, **Semana** e **Exceções**, o cabeçalho congelado e as cores de status. Confirme a existência do acionador instalável de edição `processarEdicao_`, associado à nova planilha. O acionador é executado pela conta que o instala. [Acionadores instaláveis do Apps Script](https://developers.google.com/apps-script/guides/triggers/installable)
 4. Rode `npm run setup -- credentials` em um terminal privado. Escolha um usuário administrativo, guarde a senha gerada em um gerenciador e copie só os valores das variáveis para as configurações indicadas. Adicione **GATEWAY_SECRET** às **Propriedades do script** com o valor gerado.
@@ -48,6 +48,12 @@ Coloque a foto autorizada em [assets](assets/README.md) e preencha `photos.hero`
 6. Confira se a planilha continua restrita. Abra o Google Sheets no computador e teste **Agenda → Abrir agenda** com a conta da proprietária. Para autorizar outra conta de confiança no diálogo, adicione-a à propriedade **ADMIN_EMAILS**, separada por vírgulas. Para aquela conta escrever pelo diálogo, conceda também permissão à faixa protegida da Agenda. O painel web e o acionador de edição escrevem com a conta proprietária da implantação e do acionador, respectivamente.
 
 Para atualizar o código, gere `.setup/` de novo, copie os arquivos alterados e edite a implantação existente para selecionar uma nova versão. O comando de configuração inicial pode ser executado novamente para recriar um acionador faltante. Ele preserva abas existentes com cabeçalhos compatíveis.
+
+## Prévia privada para o celular
+
+A prévia autenticada pode ser usada com **App da Web → Quem pode acessar: Somente eu** no Apps Script. Ela usa o mesmo formulário do site e exige a conta Google proprietária da planilha. A criação de um pedido fica registrada como **Pendente**. Use apenas dados fictícios.
+
+Gere os arquivos com `npm run setup -- private-preview`. Além do pacote normal, o comando gera `.setup/PrivatePreview.gs` e `.setup/PrivateSite.html`. Use esses dois arquivos no projeto da planilha de teste. Ao atualizar a interface, gere o pacote novamente e selecione uma nova versão na implantação privada existente. O site público continua com seu build e hospedagem próprios.
 
 ## Publicar na Vercel
 

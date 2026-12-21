@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Área da proprietária | Agenda</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="wrap admin-page">
+    <header><div><p class="eyebrow">Área da proprietária</p><h1>Agenda</h1></div><a href="/" id="back-site">Voltar ao site</a></header>
+    <p id="admin-message" role="status"></p>
+    <form id="login" class="admin-panel" hidden>
+      <label>Usuário<input name="user" autocomplete="username" required maxlength="128"></label>
+      <label>Senha<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+      <button class="button">Entrar</button>
+    </form>
+    <div id="dashboard" hidden>
+      <div class="toolbar">
+        <label>Mês<input id="admin-month" type="month" required></label>
+        <label>Dia (opcional)<input id="admin-day" type="date"></label>
+        <label class="check"><input id="pending-only" type="checkbox">Só pendentes</label>
+        <button class="secondary" id="admin-refresh">Atualizar</button>
+        <button class="secondary" id="logout">Sair</button>
+      </div>
+      <section class="admin-panel" aria-labelledby="bookings-title">
+        <div class="toolbar"><h2 id="bookings-title">Atendimentos</h2><button class="button" id="new-booking">Adicionar atendimento</button></div>
+        <p id="empty"></p>
+        <div id="records" class="record-grid"></div>
+      </section>
+      <details class="admin-panel">
+        <summary>Dias, horários, capacidade e bloqueios</summary>
+        <p id="rule-issues" role="status"></p>
+        <div class="rules-grid">
+          <section><h3>Semana</h3><div class="actions"><button class="secondary" data-new-rule="weekly">Adicionar horário</button></div><div id="weekly"></div></section>
+          <section><h3>Exceções</h3><div class="actions"><button class="secondary" data-new-rule="exceptions">Adicionar exceção</button></div><div id="exceptions"></div></section>
+        </div>
+      </details>
+    </div>
+    <dialog id="edit-dialog" aria-labelledby="edit-title">
+      <form id="edit-form">
+        <div class="dialog-top"><h2 id="edit-title">Atendimento</h2><button type="button" class="icon-button" data-close aria-label="Fechar">×</button></div>
+        <div class="form-grid">
+          <label>Data<input name="date" type="date" min="2000-01-01" max="2099-12-31" required></label>
+          <label>Horário<input name="time" type="time" required></label>
+          <label>Responsável<input name="name" required maxlength="80"></label>
+          <label>Pet<input name="pet" required maxlength="80"></label>
+          <label>Tipo de animal<select name="species" required><option value="">Selecione</option><option>Cachorro</option><option>Gato</option></select></label>
+          <label>Raça<input name="breed" required maxlength="80"></label>
+          <label>Peso (kg)<input name="weight" inputmode="decimal" required maxlength="12"></label>
+          <label>Serviço<select name="service" required></select></label>
+          <label>WhatsApp<input name="phone" type="tel" required maxlength="22"></label>
+          <label>Status<select name="status" required></select></label>
+        </div>
+        <p class="dialog-status" role="status"></p>
+        <div class="actions"><button class="button" type="submit">Salvar atendimento</button></div>
+      </form>
+    </dialog>
+    <dialog id="rule-dialog" aria-labelledby="rule-title">
+      <form id="rule-form">
+        <div class="dialog-top"><h2 id="rule-title">Horário</h2><button type="button" class="icon-button" data-close aria-label="Fechar">×</button></div>
+        <div class="form-grid">
+          <label id="rule-weekday">Dia da semana<select name="day"></select></label>
+          <label id="rule-date">Data inicial<input name="date" type="date"></label>
+          <label id="rule-end">Data final (opcional)<input name="end" type="date"></label>
+          <label id="all-day" class="check"><input name="allDay" type="checkbox">Bloquear dia inteiro</label>
+          <label id="rule-time">Horário<input name="time" type="time"></label>
+          <label id="rule-capacity">Capacidade<input name="capacity" type="number" min="0" max="99" required></label>
+        </div>
+        <p class="dialog-status" role="status"></p>
+        <div class="actions"><button class="button" type="submit">Salvar regra</button><button class="secondary" type="button" id="remove-rule" hidden>Remover regra</button></div>
+      </form>
+    </dialog>
+  </main>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

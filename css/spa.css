@@ -1,0 +1,234 @@
+@font-face {
+  font-family:"DM Sans";
+  src:url("../assets/pet-spa/dm-sans.woff2") format("woff2");
+  font-style:normal;font-weight:400 700;font-display:swap;
+}
+@font-face {
+  font-family:Fraunces;
+  src:url("../assets/pet-spa/fraunces.woff2") format("woff2");
+  font-style:normal;font-weight:500 700;font-display:swap;
+}
+
+.pet-spa {
+  --wine:#800b15;
+  --berry:#a92d46;
+  --blush:#efa1b5;
+  --pink:#fce4ea;
+  --cream:#fff9f5;
+  --white:#fff;
+  --ink:#3d1923;
+  --muted:#704653;
+  --line:#e8c6ce;
+  --wash:#fff1f4;
+  --serif:Fraunces, Georgia, serif;
+  background:var(--cream);
+  font-family:"DM Sans",system-ui,sans-serif;
+}
+.pet-spa .wrap {width:min(1200px,calc(100% - 5rem))}
+.pet-spa h2 {font-size:clamp(2.15rem,4.55vw,4rem);font-weight:550;letter-spacing:-.038em;word-spacing:.055em}
+.pet-icon {width:1.2em;height:1.2em;flex:none;vertical-align:middle}
+.pet-spa .button,.pet-spa .secondary {border-radius:100px;min-height:48px;padding-inline:1.1rem}
+.pet-spa .button {box-shadow:0 4px 0 color-mix(in srgb,var(--wine) 14%,transparent)}
+.pet-spa .button:active {box-shadow:none;transform:translateY(2px)}
+.pet-spa .site-header {background:color-mix(in srgb,var(--cream) 94%,transparent);border-color:color-mix(in srgb,var(--line) 60%,transparent);backdrop-filter:blur(15px)}
+.pet-spa .nav-wrap {min-height:74px}
+.pet-spa .brand {font-size:1.38rem;font-weight:650;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.pet-spa nav a {font-weight:560}
+.pet-spa nav a::after {height:2px;border-radius:2px}
+.pet-spa nav a[aria-current] {font-weight:700}
+.pet-spa .preview-banner {background:var(--pink);font-size:.78rem;padding:.4rem .85rem}
+
+.hero-shell {position:relative;isolation:isolate;background:var(--cream);overflow:hidden}
+.hero-shell::after {
+  content:"";position:absolute;z-index:-1;inset:auto -10% -92px -10%;height:150px;
+  background:var(--pink);border-radius:50% 49% 0 0 / 43% 38% 0 0;
+}
+.pet-spa .hero {
+  grid-template-columns:minmax(0,.93fr) minmax(0,1.14fr);
+  min-height:clamp(490px,43vw,645px);padding-block:2.25rem 4.3rem;gap:clamp(.5rem,2.8vw,3.1rem);
+}
+.pet-spa .hero-copy {gap:1.35rem;position:relative;z-index:1}
+.pet-spa .hero-copy .hero-kicker {color:var(--berry);font-size:.93rem;font-weight:650;letter-spacing:.035em}
+.pet-spa .hero h1 {font-size:clamp(3.65rem,6.2vw,6.35rem);line-height:.96;letter-spacing:-.045em;word-spacing:.065em;font-weight:600;text-wrap:balance}
+.pet-spa .hero-copy>p#hero-text {max-width:33ch;font-size:clamp(.98rem,1.45vw,1.16rem);line-height:1.62}
+.pet-spa .hero .actions {margin-top:.25rem}
+.pet-spa .hero-book {min-height:54px;padding-inline:1.4rem;gap:.85rem}
+.pet-spa .hero-visual {
+  height:auto;aspect-ratio:1.16;min-height:0;margin:0;isolation:isolate;
+  overflow:visible;border-radius:0;background:transparent;
+}
+.pet-shape {
+  position:absolute;inset:12% 5% 8% 6%;z-index:-1;
+  background:linear-gradient(130deg,var(--pink) 5%,var(--blush) 100%);
+  border-radius:53% 47% 58% 42% / 53% 58% 42% 47%;transform:rotate(-7deg);
+}
+.pet-orbit {
+  position:absolute;inset:8% 1% 11% 11%;z-index:-1;
+  border:1px solid color-mix(in srgb,var(--berry) 24%,transparent);
+  border-radius:54% 46% 52% 48% / 48% 56% 44% 52%;transform:rotate(11deg);
+}
+.pet-spa .hero-visual img {inset:0;display:block;object-fit:contain;object-position:50% 95%;filter:drop-shadow(0 14px 20px #57203029)}
+.pet-spa .hero-visual img.real-photo {
+  inset:7% 7% 8%;width:86%;height:85%;object-fit:cover;
+  border-radius:48% 50% 46% 45% / 44% 46% 45% 46%;
+}
+.hero-visual figcaption,.care-portrait figcaption {font-size:.67rem;color:var(--muted)}
+.hero-visual figcaption {position:absolute;bottom:-.15rem;right:1.35rem}
+.hero-paws .pet-icon,.hero-sparkle,.hero-bubble {position:absolute}
+.paw-upper {width:11%;height:13%;right:1%;top:10%;color:var(--berry);opacity:.21;transform:rotate(21deg)}
+.paw-lower {width:7%;height:9%;left:-1%;bottom:13%;color:var(--berry);opacity:.25;transform:rotate(-31deg)}
+.hero-sparkle {left:8%;top:20%;width:9%;height:10%;color:var(--wine);opacity:.65}
+.hero-bubble {border:1px solid color-mix(in srgb,var(--berry) 38%,transparent);border-radius:50%;aspect-ratio:1}
+.bubble-one {right:8%;bottom:11%;width:8%;background:#fff9f547}
+.bubble-two {right:5%;bottom:23%;width:3.5%;background:#fff9f57d}
+
+.pet-spa .services {padding-block:clamp(2.2rem,5vw,4.7rem) clamp(3.1rem,6vw,5.3rem);background:var(--pink);border:0}
+.pet-spa .section-heading {gap:1rem 2rem;margin-bottom:clamp(1.4rem,3vw,2.25rem)}
+.pet-spa .service-grid {gap:1rem}
+.pet-spa .service-card {
+  position:relative;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;gap:.8rem;
+  min-height:235px;padding:clamp(1.1rem,2.6vw,1.8rem);border-radius:24px 24px 24px 8px;
+  border:1px solid color-mix(in srgb,var(--line) 75%,transparent);background:var(--cream);
+}
+.pet-spa .service-card::before {content:none}
+.pet-spa .service-card h3 {font-size:clamp(1.27rem,2.25vw,1.8rem);font-weight:550}
+.pet-spa .service-card p {font-size:.93rem;color:var(--muted);max-width:33ch}
+.service-illustration {
+  width:58px;height:58px;display:grid;place-items:center;overflow:hidden;
+  background:var(--pink);border-radius:47% 53% 58% 42% / 52% 42% 58% 48%;color:var(--wine);position:relative;
+}
+.service-illustration svg {width:32px;height:32px}
+.service-illustration img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.service-bottle .service-illustration,.service-brush .service-illustration {border-radius:54% 46% 47% 53% / 43% 56% 44% 57%;background:#f5ccd7}
+.service-scissors .service-illustration,.service-dog .service-illustration {border-radius:50%;background:#f2d0d8}
+.pet-spa .service-bath {background:var(--white)}
+.pet-spa .service-sparkle {background:#fff5f7}
+.pet-spa .service-dog {background:#f9e8e8}
+.pet-spa .service-brush {background:var(--white)}
+.service-book {display:inline-flex;align-items:center;gap:.55rem;min-height:44px;color:var(--wine);font-size:.9rem;font-weight:700;text-decoration:none}
+.service-book:hover {text-decoration:underline}
+.service-book .pet-icon {width:1.27rem;height:1.27rem}
+
+.pet-spa .agenda-section {position:relative;background:var(--wine);color:var(--white);padding-block:clamp(3rem,6.7vw,6.4rem)}
+.pet-spa .agenda-section::before {
+  content:"";position:absolute;inset:-22px 0 auto;height:23px;background:var(--wine);
+  border-radius:51% 70% 0 0 / 100% 100% 0 0;pointer-events:none;
+}
+.pet-spa .agenda-section h2 {color:var(--white)}
+.pet-spa .agenda-section h2:focus-visible {outline-color:var(--blush)}
+.pet-spa .agenda-section .section-heading .agenda-kicker {color:var(--pink);font-weight:650;margin-bottom:.45rem}
+.pet-spa .agenda-section .section-heading>p {color:var(--pink)}
+.service-selection {margin:0 0 1rem;padding:.65rem 1rem;border:1px solid #fce4ea63;border-radius:14px;display:table;font-size:.9rem}
+.pet-spa .booking-grid {gap:1.1rem;grid-template-columns:1.18fr 1fr}
+.pet-spa .calendar-panel,.pet-spa .times-panel {
+  background:var(--cream);color:var(--ink);border:0;border-radius:25px 25px 25px 10px;
+  padding:clamp(1.05rem,3.4vw,2.1rem);
+}
+.pet-spa .calendar-heading h3,.pet-spa .times-heading h3 {font-size:clamp(1.32rem,2.65vw,2.25rem);color:var(--wine);font-weight:550}
+.agenda-step {display:flex;align-items:center;gap:.45rem;font-weight:700;color:var(--berry);font-size:.8rem;margin-bottom:.45rem}
+.pet-spa .icon-button {border-radius:50%;background:var(--white)}
+.pet-spa .month-picker select {border-radius:100px}
+.pet-spa .day,.pet-spa .slot {border-radius:12px;min-height:46px;font-weight:630}
+.pet-spa .day.available,.pet-spa .slot:not(.occupied) {background:var(--pink);border-color:#ebbeca}
+.pet-spa .day.active,.pet-spa .slot.chosen {background:var(--wine);border-color:var(--wine);color:var(--white)}
+.pet-spa .day.past,.pet-spa .slot.occupied {background:#f2e7e8;border-color:#e7d8db;opacity:1;color:#714f58}
+.pet-spa .slot:disabled:not(.occupied) {opacity:.63}
+.pet-spa .day.blocked:not(.active) {background:repeating-linear-gradient(135deg,var(--white) 0 5px,var(--pink) 5px 10px)}
+.pet-spa .calendar-legend,.pet-spa .time-legend {margin-top:1.2rem}
+.pet-spa .booking-note {margin-top:1.15rem}
+.pet-spa .slots {gap:.55rem}
+.pet-spa #sync-status {min-height:1.5em}
+
+.pet-spa .hours-section {background:var(--cream);padding-block:clamp(2.5rem,6vw,5.75rem)}
+.hours-inner {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(1.35rem,6vw,6.55rem)}
+.care-portrait {margin:0;position:relative}
+.care-portrait img {display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;border-radius:120px 30px 120px 28px;background:var(--pink)}
+.care-portrait figcaption {margin-top:.35rem;padding-left:.25rem}
+.hours-copy {display:grid;gap:1rem;justify-items:start}
+.hours-copy p {color:var(--muted)}
+.animal-figures {display:flex;gap:.45rem;color:var(--berry)}
+.animal-figures .pet-icon {width:2.25rem;height:2.25rem}
+.pet-spa .info {padding-block:clamp(2rem,5vw,4rem);border-top:1px solid var(--line)}
+.pet-spa #contato {background:var(--wash);border-radius:26px;padding-inline:clamp(1rem,4vw,3rem);margin-bottom:2rem}
+.pet-spa .footer {background:var(--ink);padding-block:1.65rem}
+.pet-spa .footer-main strong {font-weight:600}
+.pet-spa .footer :focus-visible {outline-color:var(--blush)}
+
+.pet-spa dialog {border:1px solid var(--line);border-radius:26px;background:var(--cream);padding:clamp(1rem,4vw,2rem)}
+.pet-spa dialog .dialog-top {position:sticky;top:0;z-index:1;background:var(--cream);padding-bottom:.35rem}
+.pet-spa dialog h2 {font-size:clamp(1.45rem,5vw,2.45rem)}
+.pet-spa dialog .form-grid {gap:1rem .85rem}
+.pet-spa dialog label {gap:.45rem}
+.field-caption {display:flex;align-items:center;gap:.37rem}
+.field-caption .pet-icon {color:var(--berry);width:1.15rem;height:1.15rem}
+.booking-date {display:flex;gap:.55rem;align-items:center;background:var(--pink);border-radius:12px;color:var(--wine);padding:.28rem .75rem;margin:.85rem 0 1.2rem}
+.pet-spa dialog input,.pet-spa dialog select {min-height:48px;border-radius:11px}
+.pet-spa #form-status:not(:empty) {color:var(--wine);background:var(--wash);border-radius:10px;padding:.7rem;margin-block:.9rem}
+.pet-spa dialog .privacy-note {padding-top:.65rem}
+.pet-spa dialog .submit-button,.pet-spa #whatsapp-ready {min-height:50px}
+
+@media (prefers-reduced-motion:no-preference) {
+  .hero-copy {animation:spa-reveal .52s ease-out both}
+  .pet-spa .hero-visual {animation:spa-reveal .62s .06s ease-out both}
+  .pet-orbit {animation:pet-orbit-enter .95s .1s ease-out both}
+  .paw-upper {animation:pet-paw-enter .88s .2s ease-out both}
+  .pet-spa .service-card,.service-book .pet-icon,.care-portrait img {transition:transform .22s,border-color .22s,filter .22s}
+  .pet-spa .service-card:hover,.pet-spa .service-card:focus-within {transform:translateY(-3px);border-color:var(--blush)}
+  .service-book:hover .pet-icon {transform:translateX(3px)}
+  .care-portrait img:hover {filter:saturate(1.05)}
+}
+@keyframes spa-reveal {from {opacity:0;transform:translateY(9px)} to {opacity:1;transform:none}}
+@keyframes pet-orbit-enter {from {opacity:0;transform:rotate(5deg)} to {opacity:1;transform:rotate(11deg)}}
+@keyframes pet-paw-enter {from {opacity:0;transform:translate(-4px,5px) rotate(11deg)} to {opacity:.21;transform:rotate(21deg)}}
+
+@media (max-width:900px) {
+  .pet-spa .wrap {width:calc(100% - 3rem)}
+  .pet-spa .hero {min-height:0;gap:1rem}
+  .pet-spa .hero h1 {font-size:clamp(2.85rem,7.3vw,4.75rem)}
+  .pet-spa .booking-grid {grid-template-columns:1.15fr 1fr;gap:.7rem}
+  .pet-spa .service-card {min-height:225px;gap:.62rem}
+}
+@media (max-width:800px) {
+  .pet-spa .nav-wrap {min-height:65px;gap:.45rem}
+  .pet-spa .nav-wrap .button,.pet-spa .nav-wrap .menu-toggle {flex:none;padding-inline:.72rem;gap:.4rem}
+  .pet-spa .brand {font-size:1.26rem}
+  .pet-spa .site-header nav {background:var(--cream);border-color:var(--line);padding-inline:1.5rem}
+  .pet-spa .menu-toggle {font-weight:650}
+}
+@media (max-width:650px) {
+  .pet-spa .wrap {width:calc(100% - 2rem)}
+  .pet-spa .hero {grid-template-columns:1fr;padding-block:2.5rem 3.3rem;gap:.7rem}
+  .pet-spa .hero-copy {gap:.95rem}
+  .pet-spa .hero h1 {font-size:clamp(3.05rem,10vw,4.5rem);text-wrap:initial;max-width:12ch}
+  .pet-spa .hero-copy .hero-kicker {font-size:.79rem}
+  .pet-spa .hero-copy>p#hero-text {font-size:.99rem}
+  .pet-spa .hero-visual {width:min(100%,442px);justify-self:center;aspect-ratio:1.2}
+  .hero-shell::after {bottom:-115px}
+  .hero-visual figcaption {right:.25rem;bottom:-.25rem}
+  .pet-spa .service-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+  .pet-spa .service-card {min-height:0;padding:.8rem;border-radius:18px 18px 18px 7px;gap:.48rem}
+  .pet-spa .service-card h3 {font-size:1.19rem}
+  .pet-spa .service-card p {font-size:.82rem;line-height:1.48}
+  .service-illustration {width:47px;height:47px}
+  .service-illustration svg {width:26px;height:26px}
+  .service-book {font-size:.8rem;gap:.28rem}
+  .service-book .pet-icon {width:1rem;height:1rem}
+  .pet-spa .section-heading {display:grid;align-items:start;gap:.65rem}
+  .pet-spa .booking-grid,.hours-inner {grid-template-columns:1fr}
+  .pet-spa .calendar-panel,.pet-spa .times-panel {border-radius:19px 19px 19px 9px}
+  .hours-copy {order:-1}
+  .care-portrait img {border-radius:74px 24px 74px 22px}
+}
+@media (max-width:500px) {
+  .pet-spa dialog .form-grid {grid-template-columns:1fr}
+}
+@media (max-width:375px) {
+  .pet-spa .wrap {width:calc(100% - 1.4rem)}
+  .pet-spa .brand {font-size:1.07rem}
+  .pet-spa .nav-book,.pet-spa .menu-toggle {padding-inline:.62rem;min-height:44px}
+  .pet-spa .nav-book .pet-icon {display:none}
+  .pet-spa .calendar-panel,.pet-spa .times-panel {padding:.8rem}
+  .pet-spa .hero h1 {font-size:clamp(2.78rem,12vw,3.45rem)}
+  .pet-spa .service-card {padding:.7rem}
+  .pet-spa .service-book {font-size:.77rem}
+}

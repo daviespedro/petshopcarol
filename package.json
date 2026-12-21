@@ -1,0 +1,15 @@
+{
+  "name": "petshop-agenda-anual",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node build.mjs",
+    "dev": "node dev.mjs",
+    "setup": "node setup.mjs",
+    "preview": "node dev.mjs --demo"
+  }
+}
