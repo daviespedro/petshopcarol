@@ -110,28 +110,6 @@ label {display:grid;gap:.35rem;font-size:.88rem;font-weight:650;min-width:0}
 input,select,textarea {min-height:44px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);padding:.45rem .65rem;width:100%;min-width:0;font-size:1rem}
 @keyframes appear {from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:none}}
 .calendar,.slots {animation:appear .19s ease-out}
-@media (max-width: 800px) {
-  .wrap {width:calc(100% - 2rem)}
-  .nav-wrap {min-height:4rem}
-  .menu-toggle {display:inline-flex;margin-left:auto}
-  .site-header nav {display:none;position:absolute;inset:100% 0 auto;background:var(--cream);padding:.55rem 1rem .85rem;border-bottom:1px solid var(--line)}
-  .site-header nav.open {display:grid;gap:.14rem}
-  .site-header nav a {justify-content:start}
-  .site-header nav a::after {right:auto;width:2rem}
-  .hero {gap:1.5rem;padding-block:2.5rem}
-}
-@media (max-width: 600px) {
-  .hero,.booking-grid {grid-template-columns:1fr}
-  .hero {padding-block:2rem}
-  .hero-visual {min-height:218px}
-  .service-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
-  .service-card {padding:.75rem;min-height:76px;gap:.55rem}
-  .section-heading,.footer-main {display:grid;align-items:start}
-  .nav-wrap {gap:.4rem}
-  .nav-wrap .button,.menu-toggle {padding-inline:.65rem;font-size:.82rem}
-  .brand {font-size:1.22rem}
-}
-@media (max-width:380px) {.form-grid {grid-template-columns:1fr}.wrap {width:calc(100% - 1.25rem)}}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
@@ -139,9 +117,9 @@ input,select,textarea {min-height:44px;border:1px solid var(--line);border-radiu
 .admin-page header,.toolbar {display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:.65rem;margin-bottom:1rem}
 .admin-page h1 {font-size:clamp(2rem,7vw,3.5rem)}
 .admin-page h2 {font-size:clamp(1.5rem,5vw,2.45rem)}
-.admin-page #login {max-width:430px;display:grid;gap:1rem}
+.admin-page #login {width:100%;max-width:400px;display:grid;gap:1rem}
 .admin-page .remember-login {cursor:pointer;font-weight:500}
-.admin-page .remember-login input {accent-color:#7b111a;cursor:pointer;margin:0}
+.admin-page .remember-login input {accent-color:#7b111a;cursor:pointer;margin:0;flex:none}
 .admin-page details {margin-top:1rem}
 .admin-page summary {min-height:44px;cursor:pointer;padding:.55rem 0;font-weight:700}
 .admin-page #admin-message {margin-block:.75rem;overflow-wrap:anywhere}
@@ -169,3 +147,40 @@ input,select,textarea {min-height:44px;border:1px solid var(--line);border-radiu
 }
 .preview-banner {background:var(--wash);color:var(--wine);border-bottom:1px solid var(--line);padding:.55rem 1rem;text-align:center;font-size:.85rem}
 #preview-message {font:inherit;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:.85rem}
+
+@media (max-width:800px) {
+  .wrap {width:calc(100% - 2rem)}
+  .nav-wrap {min-height:4rem}
+  .menu-toggle {display:inline-flex;margin-left:auto}
+  .site-header nav {display:none;position:absolute;inset:100% 0 auto;background:var(--cream);padding:.55rem 1rem .85rem;border-bottom:1px solid var(--line)}
+  .site-header nav.open {display:grid;gap:.14rem}
+  .site-header nav a {justify-content:start}
+  .site-header nav a::after {right:auto;width:2rem}
+  .hero {gap:1.5rem;padding-block:2.5rem}
+}
+
+@media (max-width:768px) {
+  html {overflow-x:hidden;scroll-padding-top:5rem}
+  body {overflow-x:clip}
+  .hero,.booking-grid {grid-template-columns:1fr}
+  .hero {padding-block:2rem}
+  .hero-visual {min-height:218px}
+  .service-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .service-card {padding:.75rem;min-height:76px;gap:.55rem}
+  .section-heading,.footer-main {display:grid;align-items:start}
+  .nav-wrap {gap:.4rem}
+  .nav-wrap .button,.menu-toggle {padding-inline:.65rem;font-size:.82rem}
+  .brand {font-size:1.22rem}
+  .record-grid,.rules-grid {grid-template-columns:1fr}
+  .admin-page header {align-items:center}
+  .admin-page header a {display:inline-flex;align-items:center;min-height:44px}
+  #dashboard > .toolbar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #dashboard > .toolbar .check {grid-column:1 / -1}
+  .rules-grid .rule-row {display:grid;justify-content:stretch;justify-items:start}
+}
+
+@media (max-width:480px) {
+  .form-grid {grid-template-columns:1fr}
+  .admin-page .record .actions > *,
+  .admin-page dialog .actions > * {flex:1 1 auto}
+}

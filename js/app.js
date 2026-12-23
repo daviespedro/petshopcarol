@@ -429,9 +429,24 @@ menu.onclick=()=>{
 };
 document.addEventListener('keydown',event=>{if(event.key==='Escape' && nav.classList.contains('open')) {closeMenu();menu.focus();}});
 for (const link of document.querySelectorAll('.site-header a')) link.addEventListener('click',closeMenu);
+document.addEventListener('click',event=>{
+  if (nav.classList.contains('open') && !event.target.closest('.site-header')) closeMenu();
+});
 
 configureSite();
 configureGallery();
+const contact = $('.floating-contact');
+if (!contact.hidden) {
+  const visible = new Set();
+  const contactObserver = new IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    document.body.classList.toggle('contact-obstructed',visible.size > 0);
+  });
+  for (const section of document.querySelectorAll('#agenda,#galeria,.footer')) contactObserver.observe(section);
+}
 const navLinks=[...document.querySelectorAll('[data-nav]:not([hidden])')];
 function activeSection() {
   let current=navLinks[0];
