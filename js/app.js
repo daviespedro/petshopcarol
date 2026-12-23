@@ -208,8 +208,10 @@ form.addEventListener('submit',async event=>{
         'Solicitação simulada. Confira a mensagem que seria aberta no WhatsApp.';
       sample.focus();
     } else {
-      message.textContent='Solicitação registrada como pendente. Abra o WhatsApp, envie a mensagem e aguarde a confirmação.';
+      message.textContent='Solicitação registrada como pendente. Envie a mensagem no WhatsApp e aguarde a confirmação.';
       link.focus();
+      // A navegação na mesma aba evita o bloqueio de pop-up após gravar o pedido.
+      window.location.assign(link.href);
     }
   } catch(error) {
     message.textContent=error.message;
@@ -335,6 +337,7 @@ function configureSite() {
   replaceIllustration($('#care-photo'),$('#care-caption'),config.photos.care,config.photos.careAlt);
   $('#year').textContent=today.slice(0,4);
   $('.booking-grid').hidden=!bookingsEnabled;
+  if (bookingsEnabled && !testMode) $('.submit-button').textContent='Solicitar agendamento pelo WhatsApp';
   $('#agenda-reassurance').hidden=!bookingsEnabled;
   $('#agenda-coming-soon').hidden=bookingsEnabled;
   if (!bookingsEnabled) {
