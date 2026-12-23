@@ -153,6 +153,8 @@
 .pet-spa #contato {background:var(--wash);border-radius:26px;padding-inline:clamp(1rem,4vw,3rem);margin-bottom:2rem}
 .pet-spa .footer {background:var(--ink);padding-block:1.65rem}
 .pet-spa .footer-main strong {font-weight:600}
+.pet-spa .footer .footer-admin {display:inline-flex;align-items:center;min-height:44px;padding-inline:1rem;border:1px solid var(--blush);border-radius:100px;text-decoration:none;font-weight:650}
+.pet-spa .footer .footer-admin:hover {background:var(--berry)}
 .pet-spa .footer :focus-visible {outline-color:var(--blush)}
 
 .pet-spa dialog {border:1px solid var(--line);border-radius:26px;background:var(--cream);padding:clamp(1rem,4vw,2rem)}

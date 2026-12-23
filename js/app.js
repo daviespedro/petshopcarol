@@ -317,11 +317,13 @@ function configureSite() {
   const instagram=/^https:\/\/(www\.)?instagram\.com\/[\w.]+\/?$/.test(config.instagram)?config.instagram:'';
   links('[data-instagram]',instagram);
   $('#contato').hidden=$('#nav-contact').hidden=!businessPhone&&!instagram;
-  if (config.address.trim()) {
+  const mapDirections=/^https:\/\/(www\.google\.com\/maps(?:[/?]|$)|maps\.google\.com[/?]|maps\.app\.goo\.gl\/)/.test(config.mapsDirections)
+    ? config.mapsDirections : '';
+  if (config.address.trim() || mapDirections) {
     for (const el of document.querySelectorAll('[data-location]')) el.hidden=false;
+    $('#address').hidden=!config.address.trim();
     $('#address').textContent=config.address;
-    const directions=/^https:\/\/(www\.google\.com\/maps\/|maps\.app\.goo\.gl\/)/.test(config.mapsDirections)?
-      config.mapsDirections:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(config.address);
+    const directions=mapDirections || 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(config.address);
     links('#directions',directions);
     if (/^https:\/\/www\.google\.com\/maps\/embed\?/.test(config.mapsEmbed)) {
       $('#map').src=config.mapsEmbed;
