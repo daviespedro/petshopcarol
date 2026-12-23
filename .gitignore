@@ -10,3 +10,5 @@ node_modules/
 !/outputs/agenda-2027/
 /outputs/agenda-2027/*
 !/outputs/agenda-2027/Agenda 2027.xlsx
+
+/graphify-out/

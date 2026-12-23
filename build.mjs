@@ -2,6 +2,7 @@ import {cp, mkdir, rm, readFile, writeFile} from 'node:fs/promises';
 await rm('dist', {recursive:true, force:true});
 await mkdir('dist');
 for (const path of ['index.html','admin.html','css','js','assets']) await cp(path, `dist/${path}`, {recursive:true});
+await cp('public', 'dist', {recursive:true});
 console.log('Site estático gerado em dist/.');
 
 const {config} = await import('./js/config.js');

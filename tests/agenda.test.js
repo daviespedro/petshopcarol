@@ -197,6 +197,8 @@ test('Apps Script nega operação sem chave ou sessão, limita login e verifica 
   for(let attempt=0;attempt<8;attempt++) assert.equal(b.post('loginGate').ok,true);
   assert.match(b.post('loginGate').error,/Muitas tentativas/);
   assert.equal(b.post('sessionCreate',{session:'expiring'}).ok,true);
+  assert.equal(b.post('sessionCreate',{session:'remembered',remember:true}).expiresInSeconds,30*24*60*60);
+  assert.equal(b.post('sessionCreate',{session:'temporary',remember:false}).expiresInSeconds,8*60*60);
   b.expire('expiring');
   assert.equal(b.post('adminRead',{month:'2028-02',session:'expiring'}).unauthorized,true);
   b.setEmail('visitor@example.test');
@@ -245,6 +247,23 @@ test('função Vercel valida origem, senha, sessão HttpOnly e logout',async t=>
   assert.equal((await req({action:'adminRead',month:'2028-02'},cookie)).body.bookings[0].status,'Pendente');
   assert.equal((await req({action:'logout'},cookie)).status,200);
   assert.equal((await req({action:'adminRead',month:'2028-02'},cookie)).status,401);
+
+  const remembered=await req({action:'login',user:'teste',password,remember:true});
+  assert.match(remembered.headers['Set-Cookie'],/Max-Age=2592000/);
+  const rememberedCookie=remembered.headers['Set-Cookie'].split(';')[0];
+  assert.equal((await req({action:'adminRead',month:'2028-02'},rememberedCookie)).status,200);
+
+  const tabId='a'.repeat(32);
+  const temporary=await req({action:'login',user:'teste',password,remember:false,tabId});
+  assert.equal(temporary.status,200);
+  assert.doesNotMatch(temporary.headers['Set-Cookie'],/Max-Age|Expires/);
+  const temporaryCookie=temporary.headers['Set-Cookie'].split(';')[0];
+  assert.equal((await req({action:'adminRead',month:'2028-02'},temporaryCookie)).status,401);
+  assert.equal((await req({action:'adminRead',month:'2028-02',tabId:'b'.repeat(32)},temporaryCookie)).status,401);
+  assert.equal((await req({action:'adminRead',month:'2028-02',tabId},temporaryCookie)).status,200);
+  const loggedOut=await req({action:'logout',tabId},temporaryCookie);
+  assert.match(loggedOut.headers['Set-Cookie'],/Max-Age=0/);
+  assert.equal((await req({action:'adminRead',month:'2028-02',tabId},temporaryCookie)).status,401);
 });
 
 test('cliente mantém disponibilidade desabilitada ao falhar conexão ou JSON',async t=>{

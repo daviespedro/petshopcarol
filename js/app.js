@@ -2,6 +2,7 @@ import {agendaYear, bookingFields, dateKey, daysInMonth, localClock, NORMAL, OPE
 import {labelDate, whatsappUrl} from './calendar.js';
 import {api, readAvailability} from './api.js';
 import {config, preview, homologation} from './config.js';
+import {galeria} from './data/galeria.js';
 
 const $ = selector => document.querySelector(selector);
 const status = $('#sync-status'), dialog = $('#booking-dialog'), form = $('#booking-form');
@@ -280,6 +281,52 @@ function replaceIllustration(image, caption, path, alt) {
   custom.src=path;
 }
 
+function configureGallery() {
+  const lightbox=$('#gallery-lightbox'), photo=$('#gallery-lightbox-photo');
+  const template=$('#gallery-card'), grid=$('#gallery-grid');
+  let current=0, opener;
+
+  function showPhoto(index) {
+    current=(index+galeria.length)%galeria.length;
+    const pet=galeria[current];
+    photo.alt=pet.alt;
+    photo.src=pet.imagem;
+    $('#gallery-lightbox-title').textContent=pet.nomePet;
+    $('#gallery-lightbox-caption').textContent=pet.servico+(pet.ilustrativa?' · Foto ilustrativa':'');
+  }
+
+  galeria.forEach((pet,index)=>{
+    const card=template.content.cloneNode(true);
+    card.querySelector('li').id='pet-'+pet.id;
+    const image=card.querySelector('img');
+    image.src=pet.imagem;
+    image.alt=pet.alt;
+    card.querySelector('.gallery-pet').textContent=pet.nomePet;
+    card.querySelector('.gallery-service').textContent=pet.servico;
+    const trigger=card.querySelector('button');
+    trigger.onclick=()=>{
+      opener=trigger;
+      showPhoto(index);
+      lightbox.showModal();
+    };
+    grid.append(card);
+  });
+
+  $('#gallery-examples').hidden=!galeria.some(pet=>pet.ilustrativa);
+  for(const [selector,offset] of [['.gallery-prev',-1],['.gallery-next',1]]) {
+    const button=lightbox.querySelector(selector);
+    button.hidden=galeria.length<2;
+    button.onclick=()=>showPhoto(current+offset);
+  }
+  lightbox.addEventListener('click',event=>{if(event.target===lightbox) lightbox.close();});
+  lightbox.addEventListener('close',()=>opener?.focus());
+  lightbox.addEventListener('keydown',event=>{
+    if (galeria.length<2 || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    showPhoto(current+(event.key==='ArrowLeft'?-1:1));
+  });
+}
+
 function configureSite() {
   for (const [index,service] of SERVICES.entries()) {
     const {icon,description}=serviceLooks[index];
@@ -384,6 +431,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape' && nav.class
 for (const link of document.querySelectorAll('.site-header a')) link.addEventListener('click',closeMenu);
 
 configureSite();
+configureGallery();
 const navLinks=[...document.querySelectorAll('[data-nav]:not([hidden])')];
 function activeSection() {
   let current=navLinks[0];

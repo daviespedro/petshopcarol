@@ -395,8 +395,9 @@ function privateAction_(action,data) {
     const active = Object.keys(all).filter(k => k.startsWith('session:'));
     for (const key of active) if (+all[key] <= now) props_().deleteProperty(key);
     props_().deleteProperty('LOGIN_GATE');
-    props_().setProperty('session:'+data.session,String(now+8*60*60*1000));
-    return {};
+    const expiresInSeconds=data.remember===true ? 30*24*60*60 : 8*60*60;
+    props_().setProperty('session:'+data.session,String(now+expiresInSeconds*1000));
+    return {expiresInSeconds};
   }
   if (!data.session || !(+props_().getProperty('session:'+data.session) > Date.now())) return {unauthorized:true};
   if (action === 'logout') {props_().deleteProperty('session:'+data.session); return {};}

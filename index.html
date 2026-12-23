@@ -24,6 +24,7 @@
       <nav id="site-nav" aria-label="Navegação principal">
         <a data-nav href="#inicio" aria-current="location">Início</a>
         <a data-nav href="#servicos">Serviços</a>
+        <a data-nav href="#galeria">Galeria</a>
         <a data-nav href="#agenda">Agenda</a>
         <a data-nav data-location href="#localizacao" hidden>Localização</a>
         <a data-nav id="nav-contact" href="#contato" hidden>Contato</a>
@@ -59,6 +60,20 @@
       <div class="wrap">
         <div class="section-heading"><h2>Cuidados para seu pet</h2><p>Encontre o banho ou a tosa que combina com a rotina dele.</p></div>
         <div id="service-list" class="service-grid"></div>
+      </div>
+    </section>
+    <section id="galeria" class="gallery-section" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow gallery-eyebrow">Galeria de banho e tosa</p>
+            <h2 id="gallery-title">Carinho em cada detalhe</h2>
+          </div>
+          <p>Do banho à tosa, cuidado com o conforto e o acabamento.</p>
+        </div>
+        <ul id="gallery-grid" class="gallery-grid"></ul>
+        <p id="gallery-examples" class="gallery-examples" hidden>Fotos ilustrativas.</p>
+        <a class="button gallery-cta" href="#agenda">Agendar horário para meu pet</a>
       </div>
     </section>
     <section id="agenda" class="agenda-section" aria-labelledby="agenda-title">
@@ -132,6 +147,29 @@
     </div>
   </footer>
   <a class="button floating-contact" data-whatsapp hidden target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+  <template id="gallery-card">
+    <li class="gallery-card">
+      <button class="gallery-trigger" type="button" aria-haspopup="dialog">
+        <img loading="lazy" decoding="async" width="480" height="600" alt="">
+        <span class="gallery-card-footer">
+          <strong class="gallery-pet"></strong>
+          <span class="gallery-service"></span>
+        </span>
+      </button>
+    </li>
+  </template>
+  <dialog id="gallery-lightbox" aria-labelledby="gallery-lightbox-title">
+    <div class="gallery-lightbox-header">
+      <h2 id="gallery-lightbox-title"></h2>
+      <button type="button" class="icon-button close-dialog" aria-label="Fechar galeria" autofocus>×</button>
+    </div>
+    <div class="gallery-lightbox-stage">
+      <button type="button" class="icon-button gallery-prev" aria-label="Foto anterior">‹</button>
+      <img id="gallery-lightbox-photo" alt="">
+      <button type="button" class="icon-button gallery-next" aria-label="Próxima foto">›</button>
+    </div>
+    <p id="gallery-lightbox-caption" aria-live="polite"></p>
+  </dialog>
   <dialog id="booking-dialog" aria-labelledby="form-title">
     <form id="booking-form">
       <div class="dialog-top"><h2 id="form-title">Solicitar agendamento</h2><button type="button" class="icon-button close-dialog" aria-label="Fechar">×</button></div>

@@ -9,13 +9,27 @@ const monthInput = $('#admin-month'), dayInput = $('#admin-day');
 const sheetPanel = Boolean(window.google?.script?.run);
 const dayNames = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 let state, edit, ruleEdit, ruleType, loadVersion=0, busy=false;
+const tabStorageKey='petshop_admin_tab';
+let tabId;
+if (!sheetPanel) {
+  try { tabId=sessionStorage.getItem(tabStorageKey) || undefined; } catch {}
+}
+
+function updateTabId(value) {
+  tabId=value;
+  try {
+    if (value) sessionStorage.setItem(tabStorageKey,value);
+    else sessionStorage.removeItem(tabStorageKey);
+  } catch {}
+}
 
 const run = (action,data={}) => sheetPanel ? new Promise((resolve,reject)=>{
   google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).adminFromSheet(action,data);
-}) : api(action,data);
+}) : api(action,{tabId,...data});
 
 function sessionError(error) {
   if(error.status!==401) return;
+  updateTabId(undefined);
   state=null;
   ++loadVersion;
   dashboard.hidden=true;
@@ -107,7 +121,10 @@ async function load(quiet=false) {
     if(error.status===401) {
       sessionError(error);
       if(quiet) message.textContent='';
-    } else if (!quiet) message.textContent=error.message;
+    } else if (!quiet || !state) {
+      if (!sheetPanel && !state) login.hidden=false;
+      message.textContent=error.message;
+    }
   }
 }
 
@@ -221,8 +238,13 @@ login.onsubmit=async event=>{
   submit.disabled=true;
   message.textContent='Verificando acesso…';
   try {
-    await run('login',Object.fromEntries(new FormData(login)));
-    login.reset();
+    const {user,password}=Object.fromEntries(new FormData(login));
+    const remember=login.elements.remember.checked;
+    const nextTabId=remember ? undefined : Array.from(crypto.getRandomValues(new Uint8Array(16)),
+      byte=>byte.toString(16).padStart(2,'0')).join('');
+    await run('login',{user,password,remember,tabId:nextTabId});
+    updateTabId(nextTabId);
+    login.elements.password.value='';
     busy=false;
     await load();
   } catch(error) {message.textContent=error.message;}
@@ -232,19 +254,23 @@ $('#logout').onclick=async()=>{
   if(busy) return;
   ++loadVersion;
   busy=true;
+  const closingTabId=tabId;
+  updateTabId(undefined);
+  state=null;
+  dashboard.hidden=true;
+  login.hidden=false;
+  $('#records').replaceChildren();
+  $('#weekly').replaceChildren();
+  $('#exceptions').replaceChildren();
+  edit=null;
+  editForm.reset();
+  message.textContent='Encerrando sessão…';
   try {
-    await run('logout');
-    state=null;
-    dashboard.hidden=true;
-    login.hidden=false;
-    $('#records').replaceChildren();
-    $('#weekly').replaceChildren();
-    $('#exceptions').replaceChildren();
-    edit=null;
-    editForm.reset();
+    await run('logout',{tabId:closingTabId});
     message.textContent='Sessão encerrada.';
-  } catch(error) {message.textContent=error.message;sessionError(error);}
-  finally {busy=false;}
+  } catch(error) {
+    message.textContent=error.status===401?'Sessão encerrada.':error.message;
+  } finally {busy=false;}
 };
 
 editForm.elements.service.add(new Option('Selecione',''));
@@ -255,6 +281,5 @@ const today = localClock().slice(0,10);
 const year = agendaYear(today);
 monthInput.value = today.startsWith(year) ? today.slice(0,7) : year+'-01';
 $('#back-site').hidden=$('#logout').hidden=sheetPanel;
-login.hidden=sheetPanel;
 load(true);
 setInterval(()=>{if(!document.hidden&&!dashboard.hidden&&!editDialog.open&&!ruleDialog.open) load(true);},30000);

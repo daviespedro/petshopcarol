@@ -1,4 +1,6 @@
 import {readFile, writeFile} from 'node:fs/promises';
+import {extname} from 'node:path';
+import {galeria} from '../js/data/galeria.js';
 
 const read = path => readFile(path,'utf8');
 const dataUrl = async (type,path) => 'data:'+type+';base64,'+(await readFile(path)).toString('base64');
@@ -24,7 +26,12 @@ function api(action,data={}) {
 }
 const readAvailability = month => api('availability',{month});
 `;
-const code=[rules,calendar,config.replace('export const homologation = false;','export const homologation = true;'),
+const galleryPhotos=await Promise.all(galeria.map(async pet=>{
+  const extension=extname(pet.imagem).slice(1).toLowerCase();
+  return {...pet,imagem:await dataUrl('image/'+(extension==='jpg'?'jpeg':extension),'public'+pet.imagem)};
+}));
+const galleryData='const galeria = '+JSON.stringify(galleryPhotos).replaceAll('<','\\u003c')+';';
+const code=[rules,calendar,galleryData,config.replace('export const homologation = false;','export const homologation = true;'),
   transport,app.replaceAll('assets/pet-spa/icons.svg#','#')].map(strip).join('\n');
 const full=page.replace('<link rel="stylesheet" href="css/style.css">',()=>'<style>'+css+'</style>')
   .replace('<link rel="stylesheet" href="css/spa.css">','')

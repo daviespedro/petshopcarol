@@ -5,6 +5,9 @@ const derive = promisify(scrypt);
 const publicActions = new Set(['availability','services','request']);
 const actions = new Set([...publicActions,'login','logout','adminRead','adminSave','adminRule']);
 const cookie = 'petshop_session';
+const tabIdFormat = /^[a-f0-9]{32}$/;
+const defaultSessionSeconds = 8*60*60;
+const rememberSessionSeconds = 30*24*60*60;
 const digest = value => createHash('sha256').update(value).digest('hex');
 const maxBody = 12000;
 const localRates = new Map();
@@ -85,9 +88,9 @@ export default async function handler(req,res,{publicOnly = false} = {}) {
   }
   try {
     const {ADMIN_USER:user, ADMIN_PASSWORD_HASH:stored} = process.env;
-    const sessionId = token => digest(stored + '|' + token);
+    const sessionId = (token,tabId) => digest(stored+'|'+token+(tabId?'|'+tabId:''));
     const writeCookie = (token,age) => res.setHeader('Set-Cookie',cookie+'='+token+
-      '; Path=/api/agenda; HttpOnly; SameSite=Strict; Max-Age='+age+(local ? '' : '; Secure'));
+      '; Path=/api/agenda; HttpOnly; SameSite=Strict'+(age===undefined?'':'; Max-Age='+age)+(local ? '' : '; Secure'));
     if (action === 'login') {
       if (!user || !/^[a-f0-9]{32}:[a-f0-9]{128}$/.test(stored || '')) return fail(503,'Login ainda não configurado.');
       if (typeof body.password !== 'string' || body.password.length > 256 || typeof body.user !== 'string' || body.user.length > 128) {
@@ -99,17 +102,24 @@ export default async function handler(req,res,{publicOnly = false} = {}) {
       const actual = await derive(body.password,Buffer.from(salt,'hex'),64,{N:131072,r:8,p:1,maxmem:256*1024*1024});
       const passwordValid = timingSafeEqual(actual,Buffer.from(key,'hex'));
       if (!passwordValid || body.user !== user) return fail(401,'Usuário ou senha inválidos.');
-      const token = randomBytes(32).toString('hex');
-      const result = await call('sessionCreate',{session:sessionId(token)});
+      const tabOnly=body.remember===false;
+      const tabId=tabOnly ? body.tabId : undefined;
+      if (tabOnly && !tabIdFormat.test(tabId || '')) return fail(400,'Recarregue a aba e tente novamente.');
+      const token=(tabOnly?'t.':'')+randomBytes(32).toString('hex');
+      const remember=body.remember===true;
+      const result=await call('sessionCreate',{session:sessionId(token,tabId),remember});
       if (!result.ok) return fail(503,result.error);
-      writeCookie(token,28800);
+      const age=remember && result.expiresInSeconds===rememberSessionSeconds ? rememberSessionSeconds : defaultSessionSeconds;
+      writeCookie(token,tabOnly ? undefined : age);
       return send(200,{ok:true});
     }
     if (!publicActions.has(action)) {
-      const token = (req.headers.cookie || '').match(/(?:^|; )petshop_session=([a-f0-9]{64})(?:;|$)/)?.[1];
+      const token=(req.headers.cookie || '').match(/(?:^|;\s*)petshop_session=((?:t\.)?[a-f0-9]{64})(?:;|$)/)?.[1];
       if (!token) return fail(401,'Entre no painel para continuar.');
-      const result = await call(action,{...body, session:sessionId(token)});
-      if (action === 'logout' && (result.ok || result.unauthorized)) writeCookie('',0);
+      const tabId=token.startsWith('t.') ? body.tabId : undefined;
+      if (token.startsWith('t.') && !tabIdFormat.test(tabId || '')) return fail(401,'Entre no painel nesta aba.');
+      if (action==='logout') writeCookie('',0);
+      const result=await call(action,{...body,tabId:undefined,session:sessionId(token,tabId)});
       return send(result.ok ? 200 : result.unauthorized ? 401 : 400,result);
     }
     const {month,booking,key} = body;

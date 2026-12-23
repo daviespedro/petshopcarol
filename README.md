@@ -2,7 +2,7 @@
 
 Site estático em HTML, CSS e JavaScript, Google Sheets privado e Apps Script. Uma função Node na Vercel atende o navegador na mesma origem. A estrutura reaproveita o calendário de dias e horários, o formulário, o WhatsApp, a atualização a cada 30 segundos, o build estático e o diálogo administrativo do [projeto de dezembro](https://github.com/daviespedro/caroldezembro).
 
-O Apps Script lê a disponibilidade diretamente da nova planilha. A função da Vercel mantém a URL e a chave do Apps Script no servidor. Isso permite registrar solicitações privadas e usar scrypt e cookie de sessão no painel web, mantendo o login Google do painel integrado ao Sheets. As sessões expiram em oito horas e o logout revoga a sessão no servidor. [Funções Node da Vercel](https://vercel.com/docs/functions/runtimes/node-js) · [Apps Script como aplicativo da web](https://developers.google.com/apps-script/guides/web)
+O Apps Script lê a disponibilidade diretamente da nova planilha. A função da Vercel mantém a URL e a chave do Apps Script no servidor. Isso permite registrar solicitações privadas e usar scrypt e cookie de sessão no painel web, mantendo o login Google do painel integrado ao Sheets. O painel valida a sessão ao abrir. Com “Lembrar senha neste dispositivo” marcado, o cookie dura até 30 dias. Com a opção desmarcada, o acesso depende da aba original e expira em até oito horas. O botão Sair revoga a sessão no servidor. [Funções Node da Vercel](https://vercel.com/docs/functions/runtimes/node-js) · [Apps Script como aplicativo da web](https://developers.google.com/apps-script/guides/web)
 
 ## Desenvolvimento local
 
@@ -37,6 +37,10 @@ Preencha [js/config.js](js/config.js) com nome, slogan, WhatsApp com código do 
 O WhatsApp comercial habilita o botão de solicitação pública. Após gravar o pedido como **Pendente**, o site abre a conversa da proprietária com a mensagem preenchida. O cliente toca em **Enviar**, e a proprietária confirma o horário. As configurações de abertura e fechamento informam o horário comercial no site. Os horários agendáveis vêm das abas **Semana** e **Exceções**. Preencha `siteUrl` com a URL HTTPS definitiva para gerar URL canônica, Open Graph e dados de negócio local quando houver nome e endereço. O campo `apiUrl` aponta para a função de mesma origem em `/api/agenda`.
 
 Coloque a foto autorizada em [assets](assets/README.md) e preencha `photos.hero` e `photos.heroAlt`. A apresentação usa um fundo abstrato enquanto a foto estiver vazia. Informação comercial incompleta fica oculta, com título genérico de serviço.
+
+## Atualizar a galeria
+
+Salve as fotos em `public/images/galeria/`. Prefira retratos verticais em proporção 4:5. Atualize nome, serviço, caminho e texto alternativo em `js/data/galeria.js`. Remova `ilustrativa: true` de cada entrada quando trocar a imagem de exemplo pela foto real.
 
 ## Criar a nova planilha e a API
 
