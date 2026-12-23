@@ -206,8 +206,46 @@
 .hours-copy p {color:var(--muted)}
 .animal-figures {display:flex;gap:.45rem;color:var(--berry)}
 .animal-figures .pet-icon {width:2.25rem;height:2.25rem}
-.pet-spa .info {padding-block:clamp(2rem,5vw,4rem);border-top:1px solid var(--line)}
-.pet-spa #contato {background:var(--wash);border-radius:26px;padding-inline:clamp(1rem,4vw,3rem);margin-bottom:2rem}
+.contact-section {
+  --contact-wine:#7b111a;
+  background:#faf7f5;
+  padding-block:clamp(2.5rem,6vw,5rem);
+  border-top:1px solid rgba(123,17,26,.12);
+}
+.contact-layout {display:grid;align-items:center;gap:28px}
+.contact-layout:has(.contact-map:not([hidden])) {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.contact-card {
+  min-width:0;
+  background:#fff;
+  padding:clamp(1rem,3vw,2rem);
+  border:1px solid rgba(123,17,26,.12);
+  border-radius:18px;
+}
+.contact-card .eyebrow {color:var(--contact-wine);margin-bottom:.55rem}
+.contact-details {display:grid;gap:.85rem;margin:1.25rem 0}
+.contact-details dt {display:flex;align-items:center;gap:.5rem;color:var(--contact-wine);font-weight:700}
+.contact-details dd {
+  margin:.2rem 0 0 1.7rem;
+  color:var(--muted);
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.contact-details a {display:inline-flex;align-items:center;min-height:44px;color:var(--contact-wine)}
+.contact-actions {gap:.6rem}
+.pet-spa .contact-actions .button {background:var(--contact-wine)}
+.pet-spa .contact-actions .button:hover {background:var(--berry)}
+.pet-spa .contact-actions .secondary {border:1.5px solid var(--contact-wine);color:var(--contact-wine)}
+.contact-feedback {min-height:1.5em;margin-top:.45rem;color:var(--contact-wine);font-size:.86rem}
+.contact-map {
+  min-width:0;
+  height:360px;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(123,17,26,.14);
+  box-shadow:0 10px 28px rgba(123,17,26,.08);
+  background:#fff;
+}
+.contact-map iframe {display:block;width:100%;height:100%;border:0}
 .pet-spa .footer {background:var(--ink);padding-block:1.65rem}
 .pet-spa .footer-main strong {font-weight:600}
 .pet-spa .footer .footer-admin {display:inline-flex;align-items:center;min-height:44px;padding-inline:1rem;border:1px solid var(--blush);border-radius:100px;text-decoration:none;font-weight:650}
@@ -404,6 +442,9 @@
   .service-book .pet-icon {width:1rem;height:1rem}
   .pet-spa .section-heading {display:grid;align-items:start;gap:.65rem}
   .pet-spa .booking-grid,.hours-inner {grid-template-columns:1fr;gap:1rem}
+  .contact-layout:has(.contact-map:not([hidden])) {grid-template-columns:1fr}
+  .contact-map {height:280px}
+  .pet-spa .contact-actions > :is(.button,.secondary) {width:100%;min-height:44px}
   .pet-spa .calendar-panel,.pet-spa .times-panel {border-radius:19px 19px 19px 9px}
   .pet-spa .weekdays,.pet-spa .calendar {gap:6px}
   #agenda .calendar .agenda-choice {min-height:40px;border-radius:8px;padding-inline:0}

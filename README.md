@@ -32,7 +32,7 @@ A agenda tem início em 2027. Antes da virada, já mostra os meses de 2027. Depo
 
 ## Configuração comercial
 
-Preencha [js/config.js](js/config.js) com nome, slogan, WhatsApp com código do país e DDD, Instagram, endereço, links do Maps e horários de abertura e fechamento. Use URLs HTTPS. Para o mapa, copie a URL de incorporação do Google Maps. Se houver endereço, o site pode construir a rota automaticamente.
+Preencha [js/config.js](js/config.js) com nome, slogan, WhatsApp com código do país e DDD, Instagram, endereço e horários da agenda. A seção de contato usa o endereço para gerar o mapa incorporado e o link do Google Maps. Use `mapsEmbed` e `mapsDirections` com URLs HTTPS para substituir esses links. O horário de funcionamento exibido em Contato fica em [index.html](index.html).
 
 O WhatsApp comercial habilita o botão de solicitação pública. Após gravar o pedido como **Pendente**, o site abre a conversa da proprietária com a mensagem preenchida. O cliente toca em **Enviar**, e a proprietária confirma o horário. As configurações de abertura e fechamento informam o horário comercial no site. Os horários agendáveis vêm das abas **Semana** e **Exceções**. Preencha `siteUrl` com a URL HTTPS definitiva para gerar URL canônica, Open Graph e dados de negócio local quando houver nome e endereço. O campo `apiUrl` aponta para a função de mesma origem em `/api/agenda`.
 

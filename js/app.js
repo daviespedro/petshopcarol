@@ -327,6 +327,44 @@ function configureGallery() {
   });
 }
 
+function configureLocation(links) {
+  const address=config.address.trim();
+  const destination=encodeURIComponent(address);
+  const mapDirections=/^https:\/\/(www\.google\.com\/maps(?:[/?]|$)|maps\.google\.com[/?]|maps\.app\.goo\.gl\/)/.test(config.mapsDirections)
+    ? config.mapsDirections : '';
+  const configuredEmbed=/^https:\/\/www\.google\.com\/maps\/embed\?/.test(config.mapsEmbed) ? config.mapsEmbed : '';
+  const embed=configuredEmbed || (address ? 'https://www.google.com/maps?q='+destination+'&output=embed' : '');
+  links('#directions',mapDirections || (address ? 'https://www.google.com/maps/search/?api=1&query='+destination : ''));
+  if (embed) {
+    $('#map').src=embed;
+    $('.contact-map').hidden=false;
+  }
+  $('#contact-whatsapp').hidden=!businessPhone;
+  $('#contact-phone').textContent=businessPhone.replace(/^55(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3');
+  if (!address) return Boolean(embed || mapDirections);
+
+  const addressText=$('#address'), copy=$('#copy-address'), feedback=$('#copy-address-status');
+  addressText.textContent=address;
+  $('#contact-address').hidden=copy.hidden=false;
+  let clearFeedback;
+  copy.onclick=async()=>{
+    clearTimeout(clearFeedback);
+    try {
+      await navigator.clipboard.writeText(address);
+      feedback.textContent='Endereço copiado!';
+    } catch {
+      const selection=window.getSelection();
+      const range=document.createRange();
+      range.selectNodeContents(addressText);
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      feedback.textContent='Copie o endereço selecionado acima.';
+    }
+    clearFeedback=setTimeout(()=>{feedback.textContent='';},3000);
+  };
+  return true;
+}
+
 function configureSite() {
   for (const [index,service] of SERVICES.entries()) {
     const {icon,description}=serviceLooks[index];
@@ -369,20 +407,8 @@ function configureSite() {
   links('[data-whatsapp]',businessPhone?'https://wa.me/'+businessPhone:'');
   const instagram=/^https:\/\/(www\.)?instagram\.com\/[\w.]+\/?$/.test(config.instagram)?config.instagram:'';
   links('[data-instagram]',instagram);
-  $('#contato').hidden=$('#nav-contact').hidden=!businessPhone&&!instagram;
-  const mapDirections=/^https:\/\/(www\.google\.com\/maps(?:[/?]|$)|maps\.google\.com[/?]|maps\.app\.goo\.gl\/)/.test(config.mapsDirections)
-    ? config.mapsDirections : '';
-  if (config.address.trim() || mapDirections) {
-    for (const el of document.querySelectorAll('[data-location]')) el.hidden=false;
-    $('#address').hidden=!config.address.trim();
-    $('#address').textContent=config.address;
-    const directions=mapDirections || 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(config.address);
-    links('#directions',directions);
-    if (/^https:\/\/www\.google\.com\/maps\/embed\?/.test(config.mapsEmbed)) {
-      $('#map').src=config.mapsEmbed;
-      $('#map').hidden=false;
-    }
-  }
+  const hasLocation=configureLocation(links);
+  $('#contato').hidden=$('#nav-contact').hidden=!hasLocation&&!businessPhone&&!instagram;
   if (config.name) {
     for (const brand of document.querySelectorAll('[data-brand]')) brand.textContent=config.name;
     $('#hero-title').textContent=config.name;
@@ -445,7 +471,7 @@ if (!contact.hidden) {
     }
     document.body.classList.toggle('contact-obstructed',visible.size > 0);
   });
-  for (const section of document.querySelectorAll('#agenda,#galeria,.footer')) contactObserver.observe(section);
+  for (const section of document.querySelectorAll('#agenda,#galeria,#contato,.footer')) contactObserver.observe(section);
 }
 const navLinks=[...document.querySelectorAll('[data-nav]:not([hidden])')];
 function activeSection() {

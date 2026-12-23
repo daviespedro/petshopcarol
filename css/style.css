@@ -89,8 +89,6 @@ button:disabled {opacity:.65}
 .slots {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1rem}
 .slots p {grid-column:1/-1}
 .booking-note {border-top:1px solid var(--line);padding-top:.7rem}
-.info {border-top:1px solid var(--line);padding-block:2rem;display:grid;gap:.8rem;justify-items:start}
-.info iframe {width:100%;height:300px;border:0;border-radius:12px}
 address {font-style:normal}
 .footer {background:var(--wine);color:var(--white);padding-block:1.5rem}
 .footer-main {display:flex;justify-content:space-between;align-items:center;gap:1rem}
@@ -113,9 +111,19 @@ input,select,textarea {min-height:44px;border:1px solid var(--line);border-radiu
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
-.admin-page {padding-block:1.25rem 3rem}
-.admin-page header,.toolbar {display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:.65rem;margin-bottom:1rem}
-.admin-page h1 {font-size:clamp(2rem,7vw,3.5rem)}
+.admin-body {
+  --wine:#7b111a;
+  --cream:#faf7f5;
+  --line:rgba(123,17,26,.12);
+  min-height:100dvh;
+  background:var(--cream);
+}
+.admin-page {padding-block:clamp(1.25rem,4vw,3rem) 3rem}
+.admin-header,.toolbar {display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:.65rem;margin-bottom:1rem}
+.admin-header {align-items:center;gap:1rem}
+.admin-header .eyebrow {margin-bottom:.45rem}
+.admin-header .actions {gap:.5rem}
+.admin-page h1 {font-size:clamp(2.5rem,7vw,4.4rem)}
 .admin-page h2 {font-size:clamp(1.5rem,5vw,2.45rem)}
 .admin-page #login {width:100%;max-width:400px;display:grid;gap:1rem}
 .admin-page .remember-login {cursor:pointer;font-weight:500}
@@ -123,10 +131,132 @@ input,select,textarea {min-height:44px;border:1px solid var(--line);border-radiu
 .admin-page details {margin-top:1rem}
 .admin-page summary {min-height:44px;cursor:pointer;padding:.55rem 0;font-weight:700}
 .admin-page #admin-message {margin-block:.75rem;overflow-wrap:anywhere}
-.record-grid,.rules-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.65rem}
-.record,.rule-row {background:var(--wash);border:1px solid var(--line);padding:.75rem;border-radius:8px;overflow-wrap:anywhere}
-.record>p {margin:.35rem 0}
-.record .button,.record .secondary {margin-top:.35rem}
+.admin-page #admin-message:empty {margin:0}
+.admin-filters {
+  justify-content:start;
+  column-gap:1rem;
+  padding:clamp(.85rem,2vw,1.25rem);
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.admin-filters input[type="checkbox"] {accent-color:var(--wine)}
+.admin-filters .check {cursor:pointer}
+.admin-filters #admin-refresh {margin-left:auto}
+.admin-bookings {margin-top:clamp(1.6rem,4vw,2.65rem)}
+.admin-bookings .toolbar {align-items:center}
+.record-summary {display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.95rem}
+.record-summary > span,.record-status {
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  padding:.3rem .65rem;
+  border-radius:100px;
+  background:var(--status-bg,#f0edeb);
+  color:var(--status-text,#4b4140);
+  font-size:.8rem;
+  font-weight:650;
+}
+.record-summary strong {font-variant-numeric:tabular-nums}
+.record-pending {--status-edge:#d28a21;--status-bg:#fef3c7;--status-text:#92400e}
+.record-confirmed {--status-edge:#3a8c60;--status-bg:#dcfce7;--status-text:#166534}
+.record-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.record {
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  min-width:0;
+  gap:1rem;
+  padding:clamp(.9rem,2.5vw,1.25rem);
+  border:1px solid var(--line);
+  border-left:4px solid var(--status-edge,#aaa09d);
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 4px 18px rgba(65,29,29,.05);
+  overflow-wrap:anywhere;
+}
+.record-top,.record-footer,.record-pet,.record-profile,.record-when,.record-contact {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.5rem;
+}
+.record-top,.record-footer {justify-content:space-between}
+.record-when {
+  gap:.35rem .75rem;
+  padding:.35rem .6rem;
+  border-radius:9px;
+  color:var(--wine);
+  background:var(--cream);
+  font-size:.85rem;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.admin-icon {display:inline-block;width:1.25rem;height:1.25rem;flex:none}
+.admin-icons {position:absolute;pointer-events:none}
+.record-when > span,
+.record-profile > span,
+.record-service,
+.record-tutor {display:inline-flex;align-items:center;gap:.32rem}
+.record-main {display:grid;align-content:start;gap:.6rem}
+.record-pet {align-items:baseline;gap:.45rem .7rem}
+.record h3 {color:var(--wine);font-size:clamp(1.42rem,3vw,1.95rem)}
+.record-service {
+  border:1px solid #e5b8be;
+  border-radius:100px;
+  padding:.22rem .6rem;
+  background:#fdf2f4;
+  color:var(--wine);
+  font-size:.8rem;
+  font-weight:600;
+}
+.record-profile > span {
+  border-radius:8px;
+  padding:.25rem .55rem;
+  background:#f5f3f2;
+  color:var(--muted);
+  font-size:.8rem;
+}
+.record-notes {
+  display:flex;
+  align-items:start;
+  gap:.45rem;
+  border-radius:10px;
+  padding:.65rem;
+  background:var(--cream);
+  font-size:.85rem;
+}
+.record-notes .admin-icon,.record-notes strong {color:var(--wine)}
+.record-notes p {white-space:pre-wrap}
+.record-warning {font-size:.85rem}
+.record-footer {border-top:1px solid var(--line);padding-top:.8rem;gap:.75rem}
+.record-contact {gap:.45rem .65rem;font-size:.86rem}
+.record-tutor {font-weight:650}
+.record-tutor .admin-icon {color:var(--wine)}
+.record-phone {font-size:.82rem;padding-inline:.65rem;gap:.25rem}
+.record-actions {gap:.5rem}
+.record-actions > button {padding-inline:.8rem;font-size:.88rem;gap:.35rem}
+.record-empty {
+  display:grid;
+  justify-items:center;
+  gap:.5rem;
+  text-align:center;
+  padding:clamp(1.5rem,5vw,3rem) 1rem;
+  background:white;
+  border:1px dashed var(--line);
+  border-radius:16px;
+  color:var(--muted);
+}
+.record-empty .admin-icon {
+  width:3rem;
+  height:3rem;
+  padding:.7rem;
+  color:var(--wine);
+  background:#fdf2f4;
+  border-radius:50%;
+}
+.record-empty h3 {color:var(--wine)}
+.rules-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.65rem}
+.rule-row {background:var(--wash);border:1px solid var(--line);padding:.75rem;border-radius:8px;overflow-wrap:anywhere}
 .rules-grid section {min-width:0}
 .rules-grid h3 {margin-bottom:.65rem}
 .rules-grid .actions {margin-bottom:.65rem}
@@ -172,15 +302,15 @@ input,select,textarea {min-height:44px;border:1px solid var(--line);border-radiu
   .nav-wrap .button,.menu-toggle {padding-inline:.65rem;font-size:.82rem}
   .brand {font-size:1.22rem}
   .record-grid,.rules-grid {grid-template-columns:1fr}
-  .admin-page header {align-items:center}
-  .admin-page header a {display:inline-flex;align-items:center;min-height:44px}
-  #dashboard > .toolbar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  #dashboard > .toolbar .check {grid-column:1 / -1}
+  .admin-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-filters #admin-refresh {margin-left:0}
+  .record-pet,.record-footer {flex-direction:column;align-items:stretch}
+  .record-service {align-self:start}
+  .record-actions {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
   .rules-grid .rule-row {display:grid;justify-content:stretch;justify-items:start}
 }
 
 @media (max-width:480px) {
   .form-grid {grid-template-columns:1fr}
-  .admin-page .record .actions > *,
   .admin-page dialog .actions > * {flex:1 1 auto}
 }

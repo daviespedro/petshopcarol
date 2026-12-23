@@ -3,6 +3,7 @@ import {agendaYear, bookingFields, localClock, SERVICES, STATUSES} from './rules
 
 const $ = selector => document.querySelector(selector);
 const login = $('#login'), dashboard = $('#dashboard'), message = $('#admin-message');
+const logout = $('#logout'), bookingCard = $('#booking-card');
 const editForm = $('#edit-form'), editDialog = $('#edit-dialog');
 const ruleForm = $('#rule-form'), ruleDialog = $('#rule-dialog');
 const monthInput = $('#admin-month'), dayInput = $('#admin-day');
@@ -33,6 +34,7 @@ function sessionError(error) {
   state=null;
   ++loadVersion;
   dashboard.hidden=true;
+  logout.hidden=true;
   login.hidden=false;
   $('#records').replaceChildren();
   for (const modal of [editDialog,ruleDialog]) if (modal.open) modal.close();
@@ -55,34 +57,88 @@ function line(container, value) {
   return node;
 }
 
+function renderBookingCard(booking) {
+  const card=bookingCard.content.firstElementChild.cloneNode(true);
+  const field=selector=>card.querySelector(selector);
+  const status=booking.status || 'Em revisão';
+  const pending=status==='Pendente';
+  if (pending) card.classList.add('record-pending');
+  if (status==='Confirmado') card.classList.add('record-confirmed');
+  field('.record-status').textContent=status;
+
+  const date=field('.record-date'), time=field('.record-time');
+  date.textContent=booking.date ? booking.date.split('-').reverse().join('/') : 'Sem data';
+  time.textContent=booking.time || 'Sem horário';
+  if (booking.date) date.dateTime=booking.date;
+  if (booking.time) time.dateTime=booking.time;
+  field('h3').textContent=booking.pet || 'Atendimento incompleto';
+  field('.record-service span').textContent=booking.service || 'Serviço a definir';
+
+  const species=booking.species;
+  const speciesIcon=species==='Gato' ? 'cat' : species==='Cachorro' ? 'dog' : 'paw';
+  const speciesUse=field('.record-species use');
+  speciesUse.setAttribute('href', speciesUse.getAttribute('href').replace(/#paw$/, '#'+speciesIcon));
+  field('.record-species span').textContent=species;
+  field('.record-species').hidden=!species;
+  field('.record-breed').textContent=booking.breed;
+  field('.record-breed').hidden=!booking.breed;
+  field('.record-weight span').textContent=booking.weight ? String(booking.weight).replace('.',',')+' kg' : '';
+  field('.record-weight').hidden=!booking.weight;
+  field('.record-profile').hidden=!(species||booking.breed||booking.weight);
+
+  const notes=String(booking.notes ?? '').trim();
+  field('.record-notes').hidden=!notes;
+  field('.record-notes p').textContent=notes;
+  const warning=[booking.warning,!booking.id && 'Corrija esta linha na planilha para incorporá-la à agenda.'].filter(Boolean).join(' ');
+  field('.record-warning').hidden=!warning;
+  field('.record-warning').textContent=warning;
+
+  field('.record-tutor span').textContent=booking.name;
+  field('.record-tutor').hidden=!booking.name;
+  const phone=String(booking.phone ?? '');
+  const national=phone.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');
+  const whatsapp=field('.record-phone');
+  const validPhone=/^\d{10,11}$/.test(national);
+  whatsapp.hidden=!validPhone;
+  if (validPhone) {
+    const formatted=national.replace(/^(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3');
+    whatsapp.href='https://wa.me/55'+national;
+    whatsapp.setAttribute('aria-label','Abrir WhatsApp para '+formatted);
+    whatsapp.querySelector('span').textContent=formatted;
+  } else {
+    field('.record-raw-phone').textContent=phone;
+    field('.record-raw-phone').hidden=!phone;
+  }
+  field('.record-contact').hidden=!(booking.name||phone);
+
+  field('.record-actions').hidden=!booking.id;
+  field('.record-edit').onclick=()=>openEdit(booking);
+  const confirm=field('.record-confirm');
+  confirm.hidden=!pending;
+  confirm.onclick=()=>quickConfirm(booking);
+  field('.record-footer').hidden=!(booking.name||phone||booking.id);
+  return card;
+}
+
 function renderBookings() {
   if (!state) return;
-  const list=$('#records');
-  list.replaceChildren();
   const selected=dayInput.value;
   const pending=$('#pending-only').checked;
   const bookings=state.bookings.filter(b=>(!selected||b.date===selected)&&(!pending||b.status==='Pendente'));
   bookings.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  $('#empty').textContent=bookings.length?'':'Nenhum atendimento para este período.';
-  for (const b of bookings) {
-    const card=document.createElement('article');
-    card.className='record';
-    const heading=document.createElement('h3');
-    heading.textContent=b.pet||'Atendimento incompleto';
-    card.append(heading);
-    line(card,[b.date.split('-').reverse().join('/'),b.time,b.status||'Em revisão'].filter(Boolean).join(' · '));
-    if(b.warning) line(card,b.warning).className='error';
-    line(card,[b.name,b.phone].filter(Boolean).join(' · '));
-    line(card,[b.species,b.breed,b.weight?b.weight+' kg':'',b.service].filter(Boolean).join(' · '));
-    if (b.id) {
-      const actions=document.createElement('div');
-      actions.className='actions';
-      actions.append(button('Editar',()=>openEdit(b)));
-      if (b.status==='Pendente') actions.append(button('Confirmar',()=>quickConfirm(b),'button'));
-      card.append(actions);
-    } else line(card,'Corrija esta linha na planilha para incorporá-la à agenda.');
-    list.append(card);
+  const counts={total:bookings.length,pending:0,confirmed:0};
+  const cards=document.createDocumentFragment();
+  for (const booking of bookings) {
+    if (booking.status==='Pendente') counts.pending++;
+    if (booking.status==='Confirmado') counts.confirmed++;
+    cards.append(renderBookingCard(booking));
   }
+  for (const [key,count] of Object.entries(counts)) {
+    const badge=$('#booking-'+key);
+    if (badge.textContent!==String(count)) badge.textContent=count;
+  }
+  $('#records').replaceChildren(cards);
+  $('#empty').hidden=bookings.length>0;
 }
 
 function renderRules() {
@@ -113,6 +169,7 @@ async function load(quiet=false) {
     state=result;
     login.hidden=true;
     dashboard.hidden=false;
+    logout.hidden=sheetPanel;
     renderBookings();
     if (!quiet || document.activeElement?.closest('.rules-grid')===null) renderRules();
     if (!quiet) message.textContent='Agenda atualizada.';
@@ -250,7 +307,7 @@ login.onsubmit=async event=>{
   } catch(error) {message.textContent=error.message;}
   finally {busy=false;submit.disabled=false;}
 };
-$('#logout').onclick=async()=>{
+logout.onclick=async()=>{
   if(busy) return;
   ++loadVersion;
   busy=true;
@@ -258,6 +315,7 @@ $('#logout').onclick=async()=>{
   updateTabId(undefined);
   state=null;
   dashboard.hidden=true;
+  logout.hidden=true;
   login.hidden=false;
   $('#records').replaceChildren();
   $('#weekly').replaceChildren();
@@ -280,6 +338,6 @@ dayNames.forEach((name,index)=>ruleForm.elements.day.add(new Option(name,String(
 const today = localClock().slice(0,10);
 const year = agendaYear(today);
 monthInput.value = today.startsWith(year) ? today.slice(0,7) : year+'-01';
-$('#back-site').hidden=$('#logout').hidden=sheetPanel;
+$('#back-site').hidden=sheetPanel;
 load(true);
 setInterval(()=>{if(!document.hidden&&!dashboard.hidden&&!editDialog.open&&!ruleDialog.open) load(true);},30000);

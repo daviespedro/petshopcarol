@@ -7,9 +7,15 @@
   <title>Área da proprietária | Agenda</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="admin-body">
   <main class="wrap admin-page">
-    <header><div><p class="eyebrow">Área da proprietária</p><h1>Agenda</h1></div><a href="/" id="back-site">Voltar ao site</a></header>
+    <header class="admin-header">
+      <div><p class="eyebrow">Área da proprietária</p><h1>Agenda</h1></div>
+      <div class="actions">
+        <a href="/" id="back-site" class="secondary">Voltar ao site</a>
+        <button type="button" class="secondary" id="logout" hidden>Sair</button>
+      </div>
+    </header>
     <p id="admin-message" role="status"></p>
     <form id="login" class="admin-panel" hidden>
       <label>Usuário<input name="user" autocomplete="username" required maxlength="128"></label>
@@ -18,18 +24,66 @@
       <button class="button">Entrar</button>
     </form>
     <div id="dashboard" hidden>
-      <div class="toolbar">
+      <div class="toolbar admin-filters" role="group" aria-label="Filtros de atendimento">
         <label>Mês<input id="admin-month" type="month" required></label>
         <label>Dia (opcional)<input id="admin-day" type="date"></label>
         <label class="check"><input id="pending-only" type="checkbox">Só pendentes</label>
-        <button class="secondary" id="admin-refresh">Atualizar</button>
-        <button class="secondary" id="logout">Sair</button>
+        <button type="button" class="secondary" id="admin-refresh">Atualizar</button>
       </div>
-      <section class="admin-panel" aria-labelledby="bookings-title">
+      <section class="admin-bookings" aria-labelledby="bookings-title">
         <div class="toolbar"><h2 id="bookings-title">Atendimentos</h2><button class="button" id="new-booking">Adicionar atendimento</button></div>
-        <p id="empty"></p>
+        <div class="record-summary" role="status" aria-label="Resumo dos atendimentos filtrados">
+          <span>Total <strong id="booking-total">0</strong></span>
+          <span class="record-pending">Pendentes <strong id="booking-pending">0</strong></span>
+          <span class="record-confirmed">Confirmados <strong id="booking-confirmed">0</strong></span>
+        </div>
+        <div id="empty" class="record-empty" hidden>
+          <svg class="admin-icon" aria-hidden="true"><use href="/assets/pet-spa/icons.svg#calendar"/></svg>
+          <h3>Nenhum atendimento neste período</h3>
+          <p>Escolha outro dia ou mês, ou ajuste o filtro de pendentes.</p>
+        </div>
         <div id="records" class="record-grid"></div>
       </section>
+      <template id="booking-card">
+        <article class="record">
+          <div class="record-top">
+            <div class="record-when">
+              <span><svg class="admin-icon" aria-hidden="true"><use href="/assets/pet-spa/icons.svg#calendar"/></svg><time class="record-date"></time></span>
+              <span><svg class="admin-icon" aria-hidden="true"><use href="/assets/pet-spa/icons.svg#clock"/></svg><time class="record-time"></time></span>
+            </div>
+            <span class="record-status"></span>
+          </div>
+          <div class="record-main">
+            <div class="record-pet">
+              <h3></h3>
+              <span class="record-service"><svg class="admin-icon" aria-hidden="true"><use href="/assets/pet-spa/icons.svg#scissors"/></svg><span></span></span>
+            </div>
+            <div class="record-profile" role="group" aria-label="Ficha do pet">
+              <span class="record-species"><svg class="admin-icon" aria-hidden="true"><use href="/assets/pet-spa/icons.svg#paw"/></svg><span></span></span>
+              <span class="record-breed"></span>
+              <span class="record-weight"><svg class="admin-icon" aria-hidden="true"><use href="/assets/pet-spa/icons.svg#scale"/></svg><span></span></span>
+            </div>
+            <div class="record-notes" hidden>
+              <svg class="admin-icon" aria-hidden="true"><use href="/assets/pet-spa/icons.svg#note"/></svg>
+              <div><strong>Observações</strong><p></p></div>
+            </div>
+            <p class="record-warning error" hidden></p>
+          </div>
+          <div class="record-footer">
+            <div class="record-contact">
+              <span class="record-tutor"><svg class="admin-icon" aria-hidden="true"><use href="/assets/pet-spa/icons.svg#person"/></svg><span></span></span>
+              <a class="record-phone secondary" target="_blank" rel="noopener noreferrer">
+                <svg class="admin-icon" aria-hidden="true"><use href="/assets/pet-spa/icons.svg#message"/></svg><span></span>
+              </a>
+              <span class="record-raw-phone" hidden></span>
+            </div>
+            <div class="actions record-actions">
+              <button class="secondary record-edit" type="button">Editar</button>
+              <button class="button record-confirm" type="button"><svg class="admin-icon" aria-hidden="true"><use href="/assets/pet-spa/icons.svg#check"/></svg>Confirmar</button>
+            </div>
+          </div>
+        </article>
+      </template>
       <details class="admin-panel">
         <summary>Dias, horários, capacidade e bloqueios</summary>
         <p id="rule-issues" role="status"></p>

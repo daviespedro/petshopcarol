@@ -26,7 +26,6 @@
         <a data-nav href="#servicos">Serviços</a>
         <a data-nav href="#galeria">Galeria</a>
         <a data-nav href="#agenda">Agenda</a>
-        <a data-nav data-location href="#localizacao" hidden>Localização</a>
         <a data-nav id="nav-contact" href="#contato" hidden>Contato</a>
       </nav>
       <a class="button nav-book" href="#agenda"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#calendar"/></svg> Agendar</a>
@@ -117,21 +116,41 @@
         </figure>
         <div class="hours-copy">
           <div class="animal-figures" aria-hidden="true"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#dog"/></svg><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#cat"/></svg></div>
-          <h2 id="hours-title">Horários de atendimento</h2>
+          <h2 id="hours-title">Horários para agendar</h2>
           <p id="operating-days"></p><p id="operating-times" hidden></p>
           <a class="secondary" href="#agenda">Consultar disponibilidade <svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <section id="localizacao" class="wrap info" data-location hidden>
-      <h2>Onde estamos</h2><address id="address"></address>
-      <a id="directions" class="secondary" target="_blank" rel="noopener noreferrer" hidden>Abrir rotas ↗</a>
-      <iframe id="map" title="Mapa do estabelecimento" loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
-    </section>
-    <section id="contato" class="wrap info" hidden>
-      <h2>Fale com a gente</h2><div class="actions">
-        <a class="button" data-whatsapp hidden target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="secondary" data-instagram hidden target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    <section id="contato" class="contact-section" aria-labelledby="contact-title" hidden>
+      <div id="localizacao" class="wrap contact-layout">
+        <div class="contact-card">
+          <p class="eyebrow">Onde estamos</p>
+          <h2 id="contact-title">Venha nos visitar</h2>
+          <dl class="contact-details">
+            <div id="contact-address" hidden>
+              <dt><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#pin"/></svg>Endereço</dt>
+              <dd><address id="address"></address></dd>
+            </div>
+            <div>
+              <dt><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#clock"/></svg>Horário de funcionamento</dt>
+              <dd>Segunda a sexta, das 08h30 às 17h00<br>Sábado, das 08h30 às 16h00</dd>
+            </div>
+            <div id="contact-whatsapp" hidden>
+              <dt><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#message"/></svg>WhatsApp</dt>
+              <dd><a id="contact-phone" data-whatsapp target="_blank" rel="noopener noreferrer"></a></dd>
+            </div>
+          </dl>
+          <div class="actions contact-actions">
+            <a id="directions" class="button" target="_blank" rel="noopener noreferrer" hidden>Abrir no Google Maps <svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#arrow"/></svg></a>
+            <button id="copy-address" class="secondary" type="button" hidden>Copiar endereço</button>
+            <a class="secondary" data-instagram hidden target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          </div>
+          <p id="copy-address-status" class="contact-feedback" role="status"></p>
+        </div>
+        <div class="contact-map" hidden>
+          <iframe id="map" title="Localização do Banho &amp; Tosa no Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
       </div>
     </section>
   </main>
