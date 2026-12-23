@@ -34,10 +34,12 @@ function renderCalendar() {
     button.type='button';
     button.textContent=String(value).padStart(2,'0');
     button.dataset.date=date;
-    button.className='day '+state+(date===day?' active':'');
-    button.disabled=date < today;
+    const available=verified && state==='available' && date>=today;
+    const selected=available && date===day;
+    button.className='day agenda-choice '+(selected?'selected':available?'available':state==='blocked'?'blocked':'unavailable');
+    button.disabled=!available;
     button.setAttribute('aria-label',labelDate(date)+', '+(verified||date<today?states[state]:'disponibilidade não verificada'));
-    button.setAttribute('aria-pressed',String(date===day));
+    button.setAttribute('aria-pressed',String(selected));
     button.onclick=()=>{day=date;selectedTime='';renderCalendar();renderSlots();};
     calendar.append(button);
     if (date === focusedDay) button.focus({preventScroll:true});
@@ -77,10 +79,12 @@ function renderSlots() {
     const past = day+' '+slot.time <= businessClock();
     button.type='button';
     button.textContent=slot.time;
-    button.className='slot '+(slot.state !== 'available' || past ? 'occupied' : slot.time===selectedTime?'chosen':'');
-    button.disabled=loading||slot.state !== 'available'||past||(!businessPhone&&!testMode);
+    const available=slot.state==='available' && !past;
+    const selected=available && slot.time===selectedTime;
+    button.className='slot agenda-choice '+(selected?'selected':available?'available':'unavailable');
+    button.disabled=loading||!available||(!businessPhone&&!testMode);
     button.setAttribute('aria-label',slot.time+', '+(past||slot.state==='past'?'passado':slot.state==='busy'?'ocupado':'disponível'));
-    button.setAttribute('aria-pressed',String(slot.time===selectedTime));
+    button.setAttribute('aria-pressed',String(selected));
     button.onclick=()=>{
       selectedTime=slot.time;
       requestKey=Array.from(crypto.getRandomValues(new Uint8Array(18)),byte=>byte.toString(16).padStart(2,'0')).join('');
@@ -188,7 +192,9 @@ form.addEventListener('submit',async event=>{
   const message=$('#form-status'), submit=$('.submit-button');
   let success=false;
   try {
-    const booking=bookingFields({...Object.fromEntries(new FormData(form)),date:day,time:selectedTime});
+    const fields=Object.fromEntries(new FormData(form));
+    const booking=bookingFields({...fields,date:day,time:selectedTime});
+    const messageDetails={...booking,notes:fields.notes.trim().slice(0,500)};
     submitting=true;
     submit.disabled=true;
     message.textContent='Registrando a solicitação…';
@@ -196,13 +202,13 @@ form.addEventListener('submit',async event=>{
     registered=true;
     success=true;
     const link=$('#whatsapp-ready');
-    if (!testMode) link.href=whatsappUrl(businessPhone,booking);
+    if (!testMode) link.href=whatsappUrl(businessPhone,messageDetails);
     link.hidden=testMode;
     submit.hidden=true;
     for (const field of form.elements) if (field.name) field.disabled=true;
     if (testMode) {
       const sample=$('#preview-message');
-      sample.textContent=new URL(whatsappUrl('',booking)).searchParams.get('text');
+      sample.textContent=new URL(whatsappUrl('',messageDetails)).searchParams.get('text');
       sample.hidden=false;
       message.textContent=homologation ? 'Solicitação de teste gravada na planilha como pendente. Confira a mensagem de exemplo.' :
         'Solicitação simulada. Confira a mensagem que seria aberta no WhatsApp.';

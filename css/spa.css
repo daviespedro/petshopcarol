@@ -129,12 +129,69 @@
 .agenda-step {display:flex;align-items:center;gap:.45rem;font-weight:700;color:var(--berry);font-size:.8rem;margin-bottom:.45rem}
 .pet-spa .icon-button {border-radius:50%;background:var(--white)}
 .pet-spa .month-picker select {border-radius:100px}
-.pet-spa .day,.pet-spa .slot {border-radius:12px;min-height:46px;font-weight:630}
-.pet-spa .day.available,.pet-spa .slot:not(.occupied) {background:var(--pink);border-color:#ebbeca}
-.pet-spa .day.active,.pet-spa .slot.chosen {background:var(--wine);border-color:var(--wine);color:var(--white)}
-.pet-spa .day.past,.pet-spa .slot.occupied {background:#f2e7e8;border-color:#e7d8db;opacity:1;color:#714f58}
-.pet-spa .slot:disabled:not(.occupied) {opacity:.63}
-.pet-spa .day.blocked:not(.active) {background:repeating-linear-gradient(135deg,var(--white) 0 5px,var(--pink) 5px 10px)}
+#agenda {
+  --choice-wine: #7b111a;
+  --choice-outline: #c87d87;
+  --choice-hover: #f9e1e5;
+  --choice-unavailable: #ebebeb;
+  --choice-muted: #9a9a9a;
+  --choice-blocked: #e0e0e0;
+  --choice-blocked-text: #8c8c8c;
+}
+
+#agenda :is(.agenda-choice, .dot) {
+  background: var(--choice-background, var(--choice-unavailable));
+  border: 1.5px solid var(--choice-border, transparent);
+  color: var(--choice-text, var(--choice-muted));
+  opacity: var(--choice-opacity, .65);
+}
+#agenda .agenda-choice {
+  min-height: 46px;
+  border-radius: 12px;
+  font-size: .93rem;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+#agenda .available {
+  --choice-background: #ffffff;
+  --choice-border: var(--choice-outline);
+  --choice-text: var(--choice-wine);
+  --choice-opacity: 1;
+}
+#agenda .agenda-choice:is(.available, .selected):enabled {cursor: pointer}
+#agenda .agenda-choice.available:enabled:hover {
+  --choice-background: var(--choice-hover);
+  --choice-border: var(--choice-wine);
+}
+#agenda .agenda-choice.available:disabled {opacity: .65}
+#agenda .selected {
+  --choice-background: var(--choice-wine);
+  --choice-border: var(--choice-wine);
+  --choice-text: #ffffff;
+  --choice-opacity: 1;
+  box-shadow: 0 0 0 2px var(--choice-hover);
+}
+#agenda .agenda-choice.selected {font-weight: 700}
+#agenda .blocked {
+  --choice-background: var(--choice-blocked);
+  --choice-text: var(--choice-blocked-text);
+  --choice-opacity: 1;
+}
+#agenda .agenda-choice.blocked {text-decoration: line-through}
+#agenda .dot {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: .75rem;
+  height: .75rem;
+  border-radius: 50%;
+}
+#agenda .dot.blocked::after {
+  content: "";
+  width: .42rem;
+  border-top: 1px solid currentColor;
+  transform: rotate(-35deg);
+}
 .pet-spa .calendar-legend,.pet-spa .time-legend {margin-top:1.2rem}
 .pet-spa .booking-note {margin-top:1.15rem}
 .pet-spa .slots {gap:.55rem}
@@ -161,6 +218,8 @@
 .pet-spa dialog .dialog-top {position:sticky;top:0;z-index:1;background:var(--cream);padding-bottom:.35rem}
 .pet-spa dialog h2 {font-size:clamp(1.45rem,5vw,2.45rem)}
 .pet-spa dialog .form-grid {gap:1rem .85rem}
+.booking-notes {grid-column:1 / -1}
+.booking-notes textarea {resize:vertical}
 .pet-spa dialog label {gap:.45rem}
 .field-caption {display:flex;align-items:center;gap:.37rem}
 .field-caption .pet-icon {color:var(--berry);width:1.15rem;height:1.15rem}

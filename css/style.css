@@ -19,7 +19,7 @@
 [hidden] {display:none !important}
 html {scroll-behavior:smooth;scroll-padding-top:6rem}
 body {margin:0}
-button,input,select {font:inherit}
+button,input,select,textarea {font:inherit}
 button {cursor:pointer}
 button:disabled {cursor:default}
 a {color:inherit;text-underline-offset:.24em}
@@ -82,19 +82,8 @@ button:disabled {opacity:.65}
 .month-picker select {width:auto;max-width:100%;text-transform:capitalize}
 .weekdays,.calendar {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(2px,.65vw,7px)}
 .weekdays {text-align:center;font-size:clamp(.58rem,1.5vw,.72rem);color:var(--muted);margin-block:.45rem}
-.day,.slot {border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);min-height:44px;font-size:.93rem}
-.day.available,.slot:not(.occupied) {background:var(--wash);border-color:var(--blush)}
-.day:not(:disabled):hover,.slot:not(:disabled):hover {border-color:var(--wine)}
-.day.active,.slot.chosen {background:var(--wine);border-color:var(--wine);color:var(--white)}
-.day.blocked:not(.active) {background:repeating-linear-gradient(135deg,var(--white) 0 5px,var(--wash) 5px 10px)}
-.day.unavailable:not(.active),.day.past,.slot.occupied {color:var(--muted)}
-.day.past:not(.active),.slot.occupied {text-decoration:line-through}
 .calendar-legend,.time-legend {display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:1rem;color:var(--muted);font-size:.78rem}
 .calendar-legend span,.time-legend span {display:flex;align-items:center;gap:.35rem}
-.dot {width:.65rem;height:.65rem;border:1px solid var(--line);border-radius:50%;background:var(--white)}
-.dot.available {background:var(--blush);border-color:var(--blush)}
-.dot.selected {background:var(--wine)}
-.dot.blocked {background:repeating-linear-gradient(135deg,var(--white) 0 2px,var(--blush) 2px 4px)}
 .sync-status,.booking-note,.privacy-note {color:var(--muted);font-size:.86rem;margin-top:.85rem}
 .error {color:var(--wine)}
 .slots {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1rem}
@@ -118,7 +107,7 @@ dialog p {margin-block:.55rem}
 .booking-summary {color:var(--wine);font-weight:650}
 .form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 label {display:grid;gap:.35rem;font-size:.88rem;font-weight:650;min-width:0}
-input,select {min-height:44px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);padding:.45rem .65rem;width:100%;min-width:0;font-size:1rem}
+input,select,textarea {min-height:44px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);padding:.45rem .65rem;width:100%;min-width:0;font-size:1rem}
 @keyframes appear {from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:none}}
 .calendar,.slots {animation:appear .19s ease-out}
 @media (max-width: 800px) {
@@ -166,7 +155,7 @@ input,select {min-height:44px;border:1px solid var(--line);border-radius:7px;bac
 .check input {width:1.1rem;min-height:auto}
 .admin-page dialog .actions {margin-top:.75rem}
 @media (prefers-reduced-motion:no-preference) {
-  .button,.secondary,.icon-button,.day,.slot {transition:background-color .16s,border-color .16s,color .16s}
+  .button,.secondary,.icon-button,.agenda-choice {transition:background-color .16s,border-color .16s,color .16s}
   @supports (animation-timeline:view()) {
     .section-heading {animation:appear linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
   }

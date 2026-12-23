@@ -79,7 +79,7 @@
             <label class="month-picker">Mês <select id="month-select"></select></label>
             <div class="weekdays" aria-hidden="true"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div>
             <div id="calendar" class="calendar" role="group" aria-label="Dias do mês"></div>
-            <div class="calendar-legend"><span><i class="dot available"></i>Disponível</span><span><i class="dot selected"></i>Selecionado</span><span><i class="dot blocked"></i>Bloqueado</span><span><i class="dot busy"></i>Indisponível</span></div>
+            <div class="calendar-legend"><span><i class="dot available" aria-hidden="true"></i>Disponível</span><span><i class="dot selected" aria-hidden="true"></i>Selecionado</span><span><i class="dot blocked" aria-hidden="true"></i>Bloqueado</span><span><i class="dot unavailable" aria-hidden="true"></i>Indisponível</span></div>
           </div>
           <div class="times-panel">
             <div class="times-heading">
@@ -88,7 +88,7 @@
             </div>
             <p id="sync-status" class="sync-status" role="status"></p>
             <div id="slots" class="slots" role="group" aria-label="Horários"></div>
-            <div class="time-legend" id="time-legend" hidden><span><i class="dot available"></i>Disponível</span><span><i class="dot busy"></i>Ocupado ou passado</span></div>
+            <div class="time-legend" id="time-legend" hidden><span><i class="dot available" aria-hidden="true"></i>Disponível</span><span><i class="dot selected" aria-hidden="true"></i>Selecionado</span><span><i class="dot unavailable" aria-hidden="true"></i>Ocupado ou passado</span></div>
             <p class="booking-note">Horário de Brasília · São Paulo</p>
           </div>
         </div>
@@ -144,6 +144,7 @@
         <label><span class="field-caption"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#scale"/></svg>Peso (kg)</span><input name="weight" inputmode="decimal" required maxlength="12" placeholder="Ex.: 4,5"></label>
         <label><span class="field-caption"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#bath"/></svg>Serviço</span><select name="service" required><option value="">Selecione</option></select></label>
         <label><span class="field-caption"><svg class="pet-icon" aria-hidden="true"><use href="assets/pet-spa/icons.svg#message"/></svg>WhatsApp</span><input name="phone" type="tel" autocomplete="tel" required maxlength="22"></label>
+        <label class="booking-notes"><span class="field-caption">Observações (opcional)</span><textarea name="notes" rows="3" maxlength="500" placeholder="Algo que precisamos saber sobre seu pet?"></textarea></label>
       </div>
       <p id="form-status" role="status"></p>
       <button class="button submit-button" type="submit">Registrar solicitação</button>

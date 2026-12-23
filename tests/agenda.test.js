@@ -180,6 +180,11 @@ test('validação e normalização de peso, formulário e mensagem do WhatsApp',
   const clean=bookingFields(example);
   const url=new URL(whatsappUrl('5512999999999',clean));
   assert.equal(url.origin+url.pathname,'https://wa.me/5512999999999');
+  assert.ok(!url.searchParams.get('text').includes('Observações:'));
+  const notesUrl=new URL(whatsappUrl('5512999999999',{...clean,notes:'  Tem medo do secador & de barulhos.  '}));
+  assert.ok(notesUrl.searchParams.get('text').includes('Observações: Tem medo do secador & de barulhos.'));
+  const blankNotesUrl=new URL(whatsappUrl('5512999999999',{...clean,notes:'  '}));
+  assert.ok(!blankNotesUrl.searchParams.get('text').includes('Observações:'));
   for (const value of ['Ana & João','Pérola','gato','Siamês','4,5 kg','29/02/2028','09:30',SERVICES[0],'12999999999']) {
     assert.ok(url.searchParams.get('text').includes(value));
   }
